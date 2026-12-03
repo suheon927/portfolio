@@ -76,6 +76,7 @@
       "description": "出席確認、お知らせ、予定、スペース予約、祈りの課題、振り返り、聖書の閲覧をまとめた教会青年部向けのサービスです。会員アプリをiOSとAndroidで公開し、管理者Webと管理者アプリが共有するバックエンドまで一人で開発・運用しています。",
       "stack": [
         "TypeScript",
+        "SwiftUI",
         "React Native",
         "Expo",
         "PostgreSQL"
@@ -100,7 +101,7 @@
         }
       ],
       "flow": [
-        "React Native会員アプリ · React管理者Web · SwiftUI管理者アプリ",
+        "会員アプリ（iOSはSwiftUI、AndroidはReact Native）· 管理者WebはReact · 管理者アプリはSwiftUI",
         "認証と権限を確認するTypeScript API",
         "PostgreSQL · 非公開S3"
       ],
@@ -121,7 +122,7 @@
       ],
       "ai": [
         "範囲を定めたフロントエンドの実装と統合作業にClaude CodeとCodexを活用しました。一般メンバー向け「信仰の庭」の更新では、Claude Codeが成長・ミッション画面の初期変更を担当し、Codexがホーム画面、共通テーマ、カレンダー、聖書閲覧の改善と統合時の確認を担当しました。",
-        "庭とミッションレターの静的なイラストはImageGenで制作しました。テキスト、ボタン、記録の表示、操作部分はReact Nativeの要素で実装しています。掲載画像は、それ以前の青年メンバー向け画面です。製品の要件と公開範囲は自分で決めています。"
+        "庭とミッションレターの静的なイラストはImageGenで制作しました。この更新では、テキスト、ボタン、記録の表示、操作部分をReact Nativeで実装しました。掲載画像は、それ以前の青年メンバー向け画面です。製品の要件と公開範囲は自分で決めています。"
       ],
       "rights": [
         "UP-Dreamで使用する韓国語聖書「개역개정」の著作権を確認し、利用許諾を得るための手続きを担当しました。プロジェクトのチェックリストには許諾の確認が記録されています。著作権はKorean Bible Societyに帰属し、関連書類は非公開で保管しています。",
@@ -155,8 +156,8 @@
           {
             "name": "会員アプリ",
             "platform": "iOS · Android",
-            "body": "青年部のメンバーが日常的に使うお知らせ、予定、予約、出席確認、祈りの課題、QT・聖書の閲覧。一つのExpoコードベースから両ストアに公開しました。",
-            "stack": "TypeScript · React Native · Expo"
+            "body": "青年部のメンバーがお知らせや予定を確認し、部屋の予約、出席確認、祈りの課題の記録、QT・聖書の閲覧に使います。初期版はiOS・Android共通のReact NativeとExpoで開発しました。2026年11月にリリースした会員向けiOS版2.0からSwiftUIを使い、Android版ではReact NativeとExpoを引き続き使っています。",
+            "stack": "iOS (SwiftUI) · Android (React Native / Expo)"
           },
           {
             "name": "管理者Web",
@@ -354,7 +355,7 @@
       {
         "title": "ネイティブのインターフェース",
         "tech": "Swift · SwiftUI · Observation",
-        "body": "NaerimとUP-Dream Admin、Expoで構築したメンバー向けアプリのネイティブ連携。"
+        "body": "NaerimとUP-Dreamの管理者アプリをSwiftUIで開発しました。2026年11月には、UP-Dreamの会員向けiOSアプリもバージョン2.0でSwiftUIに移行しました。"
       },
       {
         "title": "意味を保つデータ設計",
@@ -391,8 +392,8 @@
       },
       {
         "name": "慶州ハッカソン 2024",
-        "role": "Python / Djangoバックエンド · Team Null",
-        "body": "予約と写真レイヤーの収集・合成を組み合わせた観光体験サービスです。Djangoで体験予約のバックエンドを担当し、チームで総合2位を受賞しました。",
+        "role": "予約機能の開発 · Team Null",
+        "body": "観光客が街で集めた写真を使い、工房でランプを作る体験サービスです。チームはWeb側にDjangoを使い、私は担当ブランチで予約の受付と確認メールの送信をFlaskで実装しました。チームで総合2位を受賞しました。",
         "link": "https://github.com/Dongguk-Developer/2024hackathon_null",
         "label": "チームのプロジェクトを見る"
       }

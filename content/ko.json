@@ -76,6 +76,7 @@
       "description": "출석, 공지, 일정, 공간 예약, 기도제목, 개인 성찰과 성경 읽기를 한곳에 모은 교회 청년부 서비스입니다. 회원 앱을 iOS와 Android에 출시하고, 관리자 웹·관리자 앱이 함께 쓰는 공용 백엔드까지 혼자 개발해 운영하고 있습니다.",
       "stack": [
         "TypeScript",
+        "SwiftUI",
         "React Native",
         "Expo",
         "PostgreSQL"
@@ -100,7 +101,7 @@
         }
       ],
       "flow": [
-        "React Native 회원 앱 · React 관리자 웹 · SwiftUI 관리자 앱",
+        "회원 앱(iOS는 SwiftUI, Android는 React Native) · 관리자 웹은 React · 관리자 앱은 SwiftUI",
         "인증과 권한을 확인하는 TypeScript API",
         "PostgreSQL · 비공개 S3"
       ],
@@ -121,7 +122,7 @@
       ],
       "ai": [
         "범위를 정한 프론트엔드 작업과 통합에 Claude Code와 Codex를 활용했습니다. 일반회원 신앙 정원 개선에서는 Claude Code가 성장·사명 화면의 초기 변경안을 준비했고, Codex가 홈 화면, 공통 테마, 달력·읽기 흐름 개선과 통합 검증을 담당했습니다.",
-        "정원과 사명 편지의 정적 일러스트는 ImageGen으로 만들었습니다. 글자, 버튼, 기록 표시와 상호작용은 네이티브 React Native 요소로 유지합니다. 여기에 소개한 화면은 이전 청년회원 인터페이스입니다. 제품 요구사항과 출시 범위는 제가 정합니다."
+        "정원과 사명 편지의 정적 일러스트는 ImageGen으로 만들었습니다. 이 업데이트에서 글자, 버튼, 기록 표시와 상호작용은 React Native로 구현했습니다. 여기에 소개한 화면은 이전 청년회원 인터페이스입니다. 제품 요구사항과 출시 범위는 제가 정합니다."
       ],
       "rights": [
         "엎드림에서 사용하는 한국어 개역개정 성경의 저작권 검토와 사용허락을 확보하는 절차를 직접 진행했습니다. 프로젝트 체크리스트에 사용허락 확인이 기록되어 있습니다. 저작권은 대한성서공회에 있으며, 관련 증빙 문서는 비공개로 보관합니다.",
@@ -155,8 +156,8 @@
           {
             "name": "회원 앱",
             "platform": "iOS · Android",
-            "body": "청년부원이 평소에 쓰는 공지, 일정, 예약, 출석 확인, 기도제목, QT·성경 읽기. 하나의 Expo 코드베이스로 두 스토어에 출시했습니다.",
-            "stack": "TypeScript · React Native · Expo"
+            "body": "청년부원이 평소에 쓰는 공지, 일정, 예약, 출석 확인, 기도제목, QT·성경 읽기. 초기 회원 앱은 iOS와 Android 모두 React Native와 Expo로 개발했습니다. 2026년 11월 출시한 회원용 iOS 2.0부터 SwiftUI로 전환했고, Android는 React Native와 Expo를 계속 사용합니다.",
+            "stack": "iOS (SwiftUI) · Android (React Native / Expo)"
           },
           {
             "name": "관리자 웹",
@@ -354,7 +355,7 @@
       {
         "title": "네이티브 화면",
         "tech": "Swift · SwiftUI · Observation",
-        "body": "내림과 엎드림 청년부 관리자용 앱, Expo 회원용 앱의 네이티브 기능 연동."
+        "body": "내림과 엎드림 관리자 앱을 SwiftUI로 개발했습니다. 2026년 11월에는 엎드림 회원용 iOS 앱도 2.0부터 SwiftUI로 전환했습니다."
       },
       {
         "title": "의미를 보존하는 데이터",
@@ -391,8 +392,8 @@
       },
       {
         "name": "2024 경주 해커톤",
-        "role": "Python / Django 백엔드 · Team Null",
-        "body": "예약과 사진 레이어 수집·합성을 결합한 관광 체험 서비스입니다. Django로 체험 예약 백엔드를 담당했고, 팀이 종합 2위를 수상했습니다.",
+        "role": "예약 기능 개발 · Team Null",
+        "body": "관광객이 거리에서 모은 사진으로 공방에서 조명을 만드는 체험 서비스입니다. 팀은 웹에 Django를 사용했고, 저는 제 브랜치에서 Flask로 예약 접수와 확인 메일 발송을 구현했습니다. 팀은 종합 2위를 수상했습니다.",
         "link": "https://github.com/Dongguk-Developer/2024hackathon_null",
         "label": "팀 프로젝트 보기"
       }

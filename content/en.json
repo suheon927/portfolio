@@ -76,6 +76,7 @@
       "description": "A church youth-group service bringing attendance, announcements, schedules, room reservations, prayer requests, personal reflection, and Bible reading into one place. I released the member app on iOS and Android and built and run the shared backend used by the admin web and admin app.",
       "stack": [
         "TypeScript",
+        "SwiftUI",
         "React Native",
         "Expo",
         "PostgreSQL"
@@ -100,7 +101,7 @@
         }
       ],
       "flow": [
-        "React Native member app · React admin web · SwiftUI admin app",
+        "Member app (SwiftUI on iOS, React Native on Android) · React admin web · SwiftUI admin app",
         "TypeScript API checking authentication and permissions",
         "PostgreSQL · private S3"
       ],
@@ -121,7 +122,7 @@
       ],
       "ai": [
         "I used Claude Code and Codex for scoped frontend work and integration. In the general-member faith-garden update, Claude Code prepared the initial growth and mission-screen changes; Codex handled the home screen, shared theme, calendar and reading-flow refinements, and integration checks.",
-        "ImageGen supplied static garden and mission-letter illustrations. Text, buttons, record indicators, and interactions remain native React Native elements. The screenshots here show the earlier interface for young-adult members. I define the product requirements and release scope."
+        "ImageGen supplied static garden and mission-letter illustrations. For that update, I implemented the text, buttons, record indicators, and interactions in React Native. The screenshots here show the earlier interface for young-adult members. I define the product requirements and release scope."
       ],
       "rights": [
         "I handled the copyright review and the work to secure permission for the Korean 개역개정 translation used in UP-Dream. The project checklist records permission confirmation. Copyright remains with the Korean Bible Society, and the supporting documents are retained privately.",
@@ -155,8 +156,8 @@
           {
             "name": "Member app",
             "platform": "iOS · Android",
-            "body": "Announcements, schedules, reservations, attendance, prayer requests, and QT and Bible reading for every member. Released to both stores from one Expo codebase.",
-            "stack": "TypeScript · React Native · Expo"
+            "body": "Announcements, schedules, reservations, attendance, prayer requests, and QT and Bible reading for every member. I built the first iOS and Android releases with React Native and Expo. The iOS member app moved to SwiftUI with version 2.0 in November 2026. Android continues to use React Native and Expo.",
+            "stack": "iOS (SwiftUI) · Android (React Native / Expo)"
           },
           {
             "name": "Admin web",
@@ -354,7 +355,7 @@
       {
         "title": "Native interfaces",
         "tech": "Swift · SwiftUI · Observation",
-        "body": "Naerim and UP-Dream Admin; native integrations in the Expo member app."
+        "body": "I built Naerim and the UP-Dream admin app with SwiftUI. In November 2026, I also moved the UP-Dream iOS member app to SwiftUI with version 2.0."
       },
       {
         "title": "Data that keeps its meaning",
@@ -391,8 +392,8 @@
       },
       {
         "name": "Gyeongju Hackathon 2024",
-        "role": "Python / Django backend · Team Null",
-        "body": "A tourism experience service combining reservations with photo-layer collection and composition. I worked on the reservation backend in Django. Our team placed second overall.",
+        "role": "Reservation feature developer · Team Null",
+        "body": "Visitors collected photos around the city and used them to make a lamp at a workshop. The team used Django for the web app. On my branch, I used Flask to take workshop reservations and send confirmation emails. Our team placed second overall.",
         "link": "https://github.com/Dongguk-Developer/2024hackathon_null",
         "label": "Explore the team project"
       }
