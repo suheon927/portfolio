@@ -372,7 +372,7 @@
         "role": "Team of three · workshop reservations · second overall",
         "body": "Our three-person team wanted visitors to explore lesser-known places. We designed an experience where they collect photos along the way and turn them into a lamp at a workshop.",
         "decision": "The team built its booking form and save operation in Django. I implemented booking intake and confirmation email in Python. Flask fit my part because one URL could call one Python function, so I could exercise the reservation by sending a date, time and party size. I demonstrated generating a reference once, saving it in SQLite and including that same reference in the email.",
-        "event": "High school and university students in Gyeongju developed and presented solutions to local challenges such as tourism and neighborhood commerce. The main event ran from November 30 to December 1, 2024.",
+        "event": "High school and university students in Gyeongju developed and presented solutions to local challenges such as tourism and neighborhood commerce.",
         "eventLinkLabel": "Dongguk University event notice (Korean)",
         "retrospective": {
           "title": "What I would change",
