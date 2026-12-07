@@ -29,7 +29,7 @@ function header(c, id) {
 <header class="site-header"><div class="header-inner">
   <a class="brand" href="${home}" aria-label="${e(c.name)} · ${e(c.nav.home)}"><span class="brand-mark" aria-hidden="true">s.</span><span>${e(c.name)}</span></a>
   <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="${e(c.nav.menu)}" data-open-label="${e(c.nav.menu)}" data-close-label="${e(c.nav.closeMenu)}"><span></span><span></span></button>
-  <nav id="main-nav" class="main-nav" aria-label="${e(c.nav.menu)}">${['about','teams','work','engineering'].map(k => `<a href="${home}#${k}">${e(c.nav[k])}</a>`).join('')}</nav>
+  <nav id="main-nav" class="main-nav" aria-label="${e(c.nav.menu)}">${['about','teams','work','engineering','ai-development'].map(k => `<a href="${k === 'ai-development' ? path(c.locale,id) : home}#${k}">${e(c.nav[k])}</a>`).join('')}</nav>
   <nav class="language-nav" aria-label="${e(c.nav.language)}">${locales.map(l => `<a href="${path(l,id)}" lang="${l}" hreflang="${l}"${l === c.locale ? ' aria-current="page"' : ''}>${{ko:'KO',ja:'JA',en:'EN'}[l]}</a>`).join('')}</nav>
 </div></header>`;
 }
@@ -71,7 +71,9 @@ function home(c) {
 <section class="section work-section" id="work">${heading(c.work.kicker,c.work.title,c.work.intro)}<div class="projects-grid">${c.projects.filter(p => p.id !== 'updream-admin').map((p,i) => card(c,p,i)).join('')}</div><p class="small-note">${e(c.work.homeScreenNote)}</p></section>
 <section class="section engineering-section" id="engineering">${heading(c.engineering.kicker,c.engineering.title)}<div class="engineering-grid">${c.engineering.groups.map((g,i) => `<article><span class="item-number">0${i+1}</span><h3>${e(g.title)}</h3><p class="tech-line">${e(g.tech)}</p><p>${e(g.body)}</p></article>`).join('')}</div>
 </section>
-
+<section class="section" id="ai-development"><h2>${e(c.work.ai)}</h2>
+<dl class="surface-notes tech-choices">${c.projects.filter(p => p.id !== 'updream-admin').flatMap(p => p.ai.map(item =>
+  `<div><dt>${e(item.title)}<small>${e(p.name)}</small></dt><dd>${e(item.body)}</dd></div>`)).join('')}</dl></section>
 </main>`;
 }
 function gallery(c,p) {
@@ -91,7 +93,7 @@ function surfaces(c,p) {
 <div class="card-links">${external(s.site,s.siteLabel)} <a class="text-link" href="${path(c.locale,'updream-admin')}">${e(s.adminLabel)} →</a></div></section>`;
 }
 function aiProcess(c,p) {
-  return `<section class="section process-section" id="ai-development"><div class="process-heading"><p class="eyebrow">${e(p.name)}</p><h2>${e(c.work.ai)}</h2></div><div class="prose">${p.ai.map(t => `<p>${e(t)}</p>`).join('')}</div></section>${p.aiCase ? `<section class="section ai-case-section" id="ai-case"><h2>${e(p.aiCase.title)}</h2><dl class="ai-case">${p.aiCase.parts.map((x,i) => `<div><dt><span class="item-number">0${i+1}</span>${e(x.label)}</dt><dd>${e(x.body)}</dd></div>`).join('')}</dl></section>` : ''}`;
+  return `<section class="section process-section" id="ai-development"><div class="process-heading"><p class="eyebrow">${e(p.name)}</p><h2>${e(c.work.ai)}</h2></div><div class="prose">${p.ai.map(item => `<p><strong>${e(item.title)}</strong><br>${e(item.body)}</p>`).join('')}</div></section>${p.aiCase ? `<section class="section ai-case-section" id="ai-case"><h2>${e(p.aiCase.title)}</h2><dl class="ai-case">${p.aiCase.parts.map((x,i) => `<div><dt><span class="item-number">0${i+1}</span>${e(x.label)}</dt><dd>${e(x.body)}</dd></div>`).join('')}</dl></section>` : ''}`;
 }
 function project(c,p) {
   return `<main id="main" class="case-study ${p.id}">

@@ -14,7 +14,8 @@
     "closeMenu": "Close navigation",
     "skip": "Skip to content",
     "home": "Home",
-    "teams": "Team projects"
+    "teams": "Team projects",
+    "ai-development": "AI use"
   },
   "hero": {
     "kicker": "About me",
@@ -105,15 +106,11 @@
       "stack": [
         {
           "tech": "React Native · Expo",
-          "reason": "I needed to ship the same booking feature on iOS and Android on my own. React Native let me share the screens and booking requests, and Expo kept both build configurations in one project. Android still uses this setup."
-        },
-        {
-          "tech": "Swift · SwiftUI",
-          "reason": "The iOS member app has used Swift and SwiftUI since version 2.0. I used SwiftUI’s text scaling on the roster so that increasing the text size in iPhone settings also enlarges members’ names."
+          "reason": "I chose React Native because I could share the booking screens and logic between iPhone and Android. Working on my own, I only had to implement the booking feature once for both platforms. Expo let me manage both build configurations in one project."
         },
         {
           "tech": "React",
-          "reason": "Organizers need to compare two roster entries before linking accounts. With React I could keep each search and selection in its own state, so changing one candidate leaves the other in view."
+          "reason": "When someone used two sign-in methods, an organizer needed to compare the accounts before linking them. Keeping each selection in its own React state lets the organizer change one candidate while the other stays in view."
         },
         {
           "tech": "TypeScript",
@@ -148,8 +145,14 @@
       ],
       "decisions": [],
       "ai": [
-        "Opening the gratitude journal felt slow, so I proposed loading it during startup. We considered what would happen if someone opened it before the response arrived. Codex implemented the change so the screen could await the request already in progress. With a deliberately delayed response, the journal appeared after a single fetch.",
-        "I also used Codex to write tests for server-side field encryption. With synthetic values, the tests check that the original text can be recovered and that decryption fails when the ciphertext is modified."
+        {
+          "title": "Duplicate journal requests",
+          "body": "I proposed loading the gratitude journal at startup to reduce the wait when opening it. Codex implemented reuse of the request already in progress. In a test with a delayed response, opening the journal still made just one request. Manually refreshing it made a second."
+        },
+        {
+          "title": "Testing encrypted data",
+          "body": "I used Codex to write tests for the code that encrypts selected personal data on the server. Using synthetic text, I checked that unmodified ciphertext decrypted to the original value and that altering part of it made decryption fail."
+        }
       ],
       "rights": [
         "The Korean Bible Society holds the copyright to the translation. I handled the permission process and limited access to approved members."
@@ -186,7 +189,7 @@
           {
             "name": "Admin web",
             "platform": "Browser",
-            "body": "Organizers compare roster entries side by side to approve registrations and link duplicate accounts."
+            "body": "Organizers approve registrations and resolve duplicate accounts. When one person had two accounts, I linked both sign-in methods to their existing roster entry, keeping the attendance they had accumulated before signing up."
           },
           {
             "name": "Admin app",
@@ -264,7 +267,10 @@
         }
       ],
       "ai": [
-        "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
+        {
+          "title": "On-site attendance screen",
+          "body": "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
+        }
       ],
       "rights": [],
       "captureVersion": "2.1"
@@ -330,7 +336,10 @@
         }
       ],
       "ai": [
-        "I used Codex to help fix decimal input in brew records. During development, some locales caused a single 50.5 g pour to be saved as two pours of 50 g and 5 g. The fix removed the need to parse display text when saving, and regression tests cover 50.5 as a single value across locales."
+        {
+          "title": "A 50.5 g pour saved incorrectly",
+          "body": "Under some locale settings, a single 50.5 g pour was saved as two pours of 50 g and 5 g. I used Codex to change the save path to use the numeric input directly instead of parsing the displayed text. Tests checked that one 50.5 g pour stayed one entry in both decimal-point and decimal-comma locales."
+        }
       ],
       "rights": [],
       "captureVersion": "1.1"
@@ -341,14 +350,14 @@
     "title": "Why I used these tools",
     "groups": [
       {
-        "title": "UP-Dream · attendance roster",
-        "tech": "TypeScript",
-        "body": "The roster needs to distinguish an absence from an entry nobody has marked. A TypeScript type limits the editor to present, absent or unmarked, so a developer who assigns a different value gets an error before the code runs."
+        "title": "UP-Dream · member bookings",
+        "tech": "React Native",
+        "body": "I chose React Native because I could share the booking screens and logic between iPhone and Android. Working on my own, I only had to implement the booking feature once for both platforms."
       },
       {
         "title": "Gyeongju hackathon · one booking",
         "tech": "Python · Flask · SQLite",
-        "body": "The demo needed one booking saved and one confirmation sent. Flask routed the request to a Python function. With Python’s standard library I could write to a local SQLite file and send the email, without setting up a database server."
+        "body": "One request to Flask let me exercise the booking handler in Python. SQLite could save to a local file without a separate database server, so I could read the saved reference and check it against the email during the demo."
       },
       {
         "title": "Naerim · saved brews",
@@ -371,12 +380,12 @@
         "name": "2024 Gyeongju Regional Problem-Solving Hackathon",
         "role": "Team of three · workshop reservations · second overall",
         "body": "Our three-person team wanted visitors to explore lesser-known places. We designed an experience where they collect photos along the way and turn them into a lamp at a workshop.",
-        "decision": "The team built its booking form and save operation in Django. I implemented booking intake and confirmation email in Python. Flask fit my part because one URL could call one Python function, so I could exercise the reservation by sending a date, time and party size. I demonstrated generating a reference once, saving it in SQLite and including that same reference in the email.",
+        "decision": "The team’s Django form took the date and time in one field and had no field for party size. My Flask API needed a separate date, time and party size, so it could not accept the form as submitted. Sending a booking directly to the API let me check storage and email independently of the form. I demonstrated that the reference saved in SQLite matched the one in the confirmation email.",
         "event": "High school and university students in Gyeongju developed and presented solutions to local challenges such as tourism and neighborhood commerce.",
         "eventLinkLabel": "Dongguk University event notice (Korean)",
         "retrospective": {
           "title": "What I would change",
-          "body": "The team form sent a single date-and-time field. My API expected separate date, time and group size fields. Today I would add group size to the form, agree on one date-and-time format, and have Django save the booking once and use its reference in the email."
+          "body": "Testing the API alone did not tell us whether a booking submitted through the team’s form would produce the same record. Next time I would use one example with the team, such as December 1 at 2 pm for two people, to agree on the date format and required fields. I would save the booking once in Django, submit it through the form and check that the same reference reached the email."
         },
         "originalName": "2024 경주 지역문제해결 해커톤"
       },
