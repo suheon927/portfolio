@@ -17,10 +17,9 @@
     "teams": "Team projects"
   },
   "hero": {
-    "kicker": "Dongguk University WISE",
+    "kicker": "About me",
     "title": "Suheon Yi",
-    "body": "I spent my childhood in Japan and now study computer engineering in Korea. I worked with organizers at my church to improve the attendance roster. At a hackathon in Gyeongju, two teammates and I designed a visitor experience, and I built its workshop booking flow.",
-    "primary": "Explore the youth group service",
+    "body": "I was born in Japan and lived there for 13 years before moving to Korea. I study computer engineering at Dongguk University WISE and returned to Japan on exchange at Tokyo City University. I build and run an attendance and booking service for a church youth group, and I hope to work in Japan as a software engineer.",
     "secondary": "View GitHub",
     "facts": [
       {
@@ -33,10 +32,9 @@
       },
       {
         "value": "N1",
-        "label": "Japanese proficiency test · Exchange at Tokyo City University"
+        "label": "Japanese-Language Proficiency Test · December 2023 exam"
       }
     ],
-    "caseLink": "See my hackathon work",
     "role": "Computer engineering student",
     "serviceDiagram": {
       "title": "UP-Dream · Youth group operations",
@@ -80,7 +78,6 @@
     "back": "All projects",
     "roleLabel": "My role",
     "role": "I planned, built and released this project independently.",
-    "stackLabel": "Core stack",
     "screens": "Inside the app",
     "screenNote": "Captured from simulator builds of the listed releases, using fictional data.",
     "fullImage": "View full-size image",
@@ -106,11 +103,30 @@
       "tagline": "Members book rooms. Organizers take attendance on site and manage the roster on the web.",
       "description": "I built and operate the member apps for iOS and Android, the admin website and iOS app, and the server and API they share. After release, organizers asked to see members by attendance frequency, so I added that view to the roster.",
       "stack": [
-        "TypeScript",
-        "React",
-        "React Native",
-        "SwiftUI",
-        "PostgreSQL"
+        {
+          "tech": "React Native · Expo",
+          "reason": "I needed to ship the same booking feature on iOS and Android on my own. React Native let me share the screens and booking requests, and Expo kept both build configurations in one project. Android still uses this setup."
+        },
+        {
+          "tech": "Swift · SwiftUI",
+          "reason": "The iOS member app has used Swift and SwiftUI since version 2.0. I used SwiftUI’s text scaling on the roster so that increasing the text size in iPhone settings also enlarges members’ names."
+        },
+        {
+          "tech": "React",
+          "reason": "Organizers need to compare two roster entries before linking accounts. With React I could keep each search and selection in its own state, so changing one candidate leaves the other in view."
+        },
+        {
+          "tech": "TypeScript",
+          "reason": "The roster needs to distinguish an absence from an entry nobody has marked. A TypeScript type limits the editor to present, absent or unmarked, so a developer who assigns a different value gets an error before the code runs."
+        },
+        {
+          "tech": "PostgreSQL",
+          "reason": "Two organizers can open the same attendance entry, so the server checks its version on save. I used a PostgreSQL transaction to save the edit and its history together, so a failed write cannot leave just one of them changed."
+        },
+        {
+          "tech": "Amazon S3",
+          "reason": "The permission to distribute the text covers approved members. I keep the files in private S3 storage so the API can check membership approval before returning the text."
+        }
       ],
       "store": "https://apps.apple.com/kr/app/id6797694035",
       "cover": "updream-growth.png",
@@ -130,20 +146,7 @@
           "date": "2026-12-07"
         }
       ],
-      "decisions": [
-        {
-          "title": "Sharing the first release across platforms",
-          "body": "I chose React Native and Expo for the first member release so I could share screens and logic across iOS and Android. The iOS member app moved to SwiftUI in v2.0 in November 2026. Android continues to use React Native."
-        },
-        {
-          "title": "When two organizers edit attendance",
-          "body": "The server compares the version an organizer opened with the current version. If they match, a single PostgreSQL transaction saves the attendance entry and its change history together."
-        },
-        {
-          "title": "Serving licensed text",
-          "body": "The license limits access to approved members, so the text is stored in private S3 storage. When a member requests it, the API checks approval before returning the text."
-        }
-      ],
+      "decisions": [],
       "ai": [
         "Opening the gratitude journal felt slow, so I proposed loading it during startup. We considered what would happen if someone opened it before the response arrived. Codex implemented the change so the screen could await the request already in progress. With a deliberately delayed response, the journal appeared after a single fetch.",
         "I also used Codex to write tests for server-side field encryption. With synthetic values, the tests check that the original text can be recovered and that decryption fails when the ciphertext is modified."
@@ -178,7 +181,7 @@
           {
             "name": "Member app",
             "platform": "iOS · Android",
-            "body": "Members read notices and book available rooms. The first release shared screens across platforms. Today iOS uses SwiftUI and Android uses React Native."
+            "body": "Members read notices, check availability and book a room."
           },
           {
             "name": "Admin web",
@@ -193,7 +196,7 @@
           {
             "name": "Server and shared API",
             "platform": "AWS ECS Fargate",
-            "body": "All three clients send requests to the same server, which checks permissions and saves attendance. I packaged the server with its runtime as a container and run it on ECS Fargate."
+            "body": "The three clients share one API so they use the same permission rules. I package the server with its runtime and deploy it on ECS Fargate, which runs the container without my having to manage a virtual server."
           }
         ],
         "site": "https://updream.church",
@@ -226,7 +229,10 @@
       "tagline": "An app for organizers taking attendance on site.",
       "description": "Organizers use this iPhone and iPad app to mark attendance on site. They use the admin website at a desk to approve registrations and link duplicate accounts.",
       "stack": [
-        "SwiftUI"
+        {
+          "tech": "Swift · SwiftUI",
+          "reason": "On a phone an organizer opens one person’s attendance history separately. A wide iPad can show it beside the roster. SwiftUI reports the available width, so the Swift editor can keep the same attendance logic and change how it presents the history."
+        }
       ],
       "store": "https://apps.apple.com/kr/app/id6810673532",
       "cover": "updream-admin-overview.png",
@@ -270,9 +276,18 @@
       "tagline": "What changed between yesterday’s cup and today’s?",
       "description": "I wanted to remember how I arrived at a cup I liked. I can reuse the beans and recipe from a previous brew, change just the water quantity and compare the results.",
       "stack": [
-        "SwiftUI",
-        "SwiftData",
-        "CloudKit"
+        {
+          "tech": "Swift · SwiftUI",
+          "reason": "I wanted a brewing guide for iPhone and iPad. Swift holds the current brewing stage, and SwiftUI reads that state so the instructions change when the brewer moves to the next step."
+        },
+        {
+          "tech": "SwiftData",
+          "reason": "I wanted to look up beans and recipes and save a cup without a connection. SwiftData keeps those records on the device, so the previous brew is available for comparison on the spot."
+        },
+        {
+          "tech": "CloudKit",
+          "reason": "I want a cup saved on my iPhone to appear on my iPad. CloudKit uses the same private iCloud account on both, so Naerim needs no separate sign-up. The running timer stays on the device making the coffee."
+        }
       ],
       "store": "https://apps.apple.com/kr/app/id6808134502",
       "cover": "naerim-brewing.png",
@@ -324,27 +339,26 @@
   "engineering": {
     "kicker": "03 / Engineering",
     "title": "Why I used these tools",
-    "intro": "Each choice below follows a requirement from the project.",
     "groups": [
       {
-        "title": "UP-Dream admin web and server",
-        "tech": "React · TypeScript",
-        "body": "I built the roster comparison screen in React. The web and mobile apps edit the same records, so a shared TypeScript API checks whether each change is allowed."
+        "title": "UP-Dream · attendance roster",
+        "tech": "TypeScript",
+        "body": "The roster needs to distinguish an absence from an entry nobody has marked. A TypeScript type limits the editor to present, absent or unmarked, so a developer who assigns a different value gets an error before the code runs."
       },
       {
-        "title": "Running the booking flow independently",
-        "tech": "Flask · SQLite",
-        "body": "One request with a date, time and group size was enough to exercise storage and email without a web page. A single Flask endpoint and a SQLite file let me run the part I owned."
+        "title": "Gyeongju hackathon · one booking",
+        "tech": "Python · Flask · SQLite",
+        "body": "The demo needed one booking saved and one confirmation sent. Flask routed the request to a Python function. With Python’s standard library I could write to a local SQLite file and send the email, without setting up a database server."
       },
       {
-        "title": "Member screens in UP-Dream",
-        "tech": "React Native",
-        "body": "The first release needed the same features on iOS and Android. A shared codebase let me develop those screens for both."
-      },
-      {
-        "title": "Brew history across devices",
+        "title": "Naerim · saved brews",
         "tech": "SwiftData · CloudKit",
-        "body": "SwiftData saves beans and finished brews on the device. CloudKit syncs them between the owner’s iPhone and iPad. The running timer stays on the device making the coffee."
+        "body": "SwiftData saves a cup locally so recording still works offline. To see it later on my iPad, I paired it with CloudKit, which syncs through my existing iCloud account."
+      },
+      {
+        "title": "Stack Snapshot · photo delivery",
+        "tech": "Java · Spring Boot",
+        "body": "The finished photos were already on the team’s Java server. Adding a download route to the existing Spring Boot application let it serve the file directly. The QR code only needed to carry its URL."
       }
     ]
   },
@@ -357,7 +371,7 @@
         "name": "2024 Gyeongju Regional Problem-Solving Hackathon",
         "role": "Team of three · workshop reservations · second overall",
         "body": "Our three-person team wanted visitors to explore lesser-known places. We designed an experience where they collect photos along the way and turn them into a lamp at a workshop.",
-        "decision": "The team website used Django. With my Flask endpoint, a single booking request was enough to check storage and email delivery without the web page. I generated the reference once and used it in both the SQLite record and the confirmation email. I demonstrated that flow at the event.",
+        "decision": "The team built its booking form and save operation in Django. I implemented booking intake and confirmation email in Python. Flask fit my part because one URL could call one Python function, so I could exercise the reservation by sending a date, time and party size. I demonstrated generating a reference once, saving it in SQLite and including that same reference in the email.",
         "event": "High school and university students in Gyeongju developed and presented solutions to local challenges such as tourism and neighborhood commerce. The main event ran from November 30 to December 1, 2024.",
         "eventLinkLabel": "Dongguk University event notice (Korean)",
         "retrospective": {
@@ -370,33 +384,32 @@
         "id": "stack-snapshot",
         "name": "Stack Snapshot",
         "role": "Team of six · photo delivery APIs",
-        "body": "Our event photo booth let participants take a four-frame photo home on their phones. I added QR generation and photo downloads to the team’s existing Java and Spring Boot server.",
+        "body": "This event photo booth lets visitors take their four-frame photo home on a phone. The photos were already on the team’s Java server. Adding QR generation and a download route to its existing Spring Boot application let visitors retrieve the original file without copying it to another server.",
         "decision": "When a finished photo had no QR code, I put a test photo in the folder the QR handler read and ran it again. The QR appeared, which helped me isolate and correct the mismatch between the save and lookup paths."
       }
     ]
   },
   "about": {
-    "kicker": "04 / About",
-    "title": "Studying and working in Korea and Japan",
-    "body": "I study computer engineering at Dongguk University WISE. I grew up in Japan and returned as an exchange student at Tokyo City University. During my exchange I trained new staff at Doutor Coffee in Todoroki. I’m looking for software engineering roles in Japan.",
+    "title": "Time living in Japan",
     "timeline": [
       {
-        "label": "Dongguk University WISE",
-        "body": "Computer Engineering · expected graduation in February 2027"
+        "label": "First 13 years",
+        "body": "Grew up in Japan, then moved to Korea"
       },
       {
-        "label": "Tokyo City University",
-        "body": "Exchange student · Faculty of Information Technology · Apr 2025 – Feb 2026"
+        "label": "2021.03",
+        "body": "Started computer engineering at Dongguk University WISE"
       },
       {
-        "label": "Lived in Japan · 2001–2014",
-        "body": "Native-level Japanese · JLPT N1 (Dec 2023)"
+        "label": "2025.04 – 2026.02",
+        "body": "Studied at Tokyo City University on exchange and trained new staff at Doutor Coffee in Todoroki"
       },
       {
-        "label": "StackUp · 2nd cohort",
-        "body": "Collaborative learning and programming practice · 2023"
+        "label": "Expected Feb 2027",
+        "body": "Expected graduation from Dongguk University WISE"
       }
-    ]
+    ],
+    "duration": "About 14 years"
   },
   "footer": {
     "note": "Software engineering portfolio",

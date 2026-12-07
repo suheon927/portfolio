@@ -23,7 +23,9 @@ for(const locale of locales){
   assert.deepEqual(Object.keys(data[locale].demo.features).sort(),['updream','updream-admin']);
   data[locale].projects.forEach((p,i)=>{
     const ref=data.en.projects[i];
-    for(const field of ['id','cover','stack']) assert.deepEqual(p[field],ref[field],`${locale}: ${p.id}.${field}`);
+    for(const field of ['id','cover']) assert.deepEqual(p[field],ref[field],`${locale}: ${p.id}.${field}`);
+    assert.deepEqual(p.stack.map(s => s.tech), ref.stack.map(s => s.tech));
+    for (const choice of p.stack) assert.ok(choice.reason.trim(), `${locale}: explain ${choice.tech}`);
     const listing = new URL(ref.store);
     if (locale === 'ja') listing.pathname = listing.pathname.replace(/^\/kr\//, '/jp/');
     assert.equal(p.store, listing.href, `${locale}: ${p.id} App Store listing`);
@@ -86,16 +88,18 @@ for(const [route,body] of html){
     }
     for(const l of locales) assert.ok(body.includes(`href="/${l}/projects/${projectId}/"`),`${route}: language route not preserved`);
     const project = data[locale].projects.find(p => p.id === projectId);
+    for (const choice of project.stack) assert.ok(body.includes(`<dt>${escape(choice.tech)}</dt><dd>${escape(choice.reason)}</dd>`), `${route}: missing technology rationale`);
     assert.ok(body.includes(`<small>v${project.captureVersion} ·`), `${route}: missing gallery release version`);
     assert.equal((body.match(/data-lightbox /g)||[]).length,data[locale].projects.find(p=>p.id===projectId).screens.length);
   }else{
     assert.doesNotMatch(body, /id="contact"|href="[^"]*#contact"/);
-    const hero = body.match(/<section class="hero hero--cases"[^>]*>([\s\S]+?)<\/section>/)?.[1];
-    assert.ok(hero?.includes('href="#gyeongju"'));
-    assert.equal((hero.match(/class="case-plate\b/g) || []).length, 2);
+    const hero = body.match(/<main id="main">\s*<section class="hero hero--bio"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+    assert.ok(hero?.includes('class="bio-timeline"'), `${route}: lead with biography`);
+    assert.ok(hero.includes(escape(data[locale].about.duration)));
+    for(const t of data[locale].about.timeline) assert.ok(hero.includes(escape(t.body)));
+    assert.doesNotMatch(hero, /class="case-plate|screenshots/);
+    assert.equal((body.match(/class="case-plate\b/g) || []).length, 2);
     assert.ok(await stat(resolve(root, 'assets/artwork', 'portfolio-' + locale + '.png')));
-    assert.ok(hero.includes(`href="/${locale}/projects/updream/#surfaces"`));
-    assert.doesNotMatch(hero, /src="[^"]*screenshots/);
     for(const project of data[locale].projects) assert.equal(body.includes(`href="/${locale}/projects/${project.id}/#demo"`),Boolean(publicDemoFor(demos,project.id)),`${route}: incorrect ${project.id} demo link`);
   }
   const githubLinks = [...body.matchAll(/<a\b[^>]*href="(https:\/\/github\.com[^"]*)"/g)].map(match => match[1]);
