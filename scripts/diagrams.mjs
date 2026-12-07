@@ -6,9 +6,6 @@ const marks = {
   server: '<path d="m5 13 19-8 19 8-19 8-19-8Zm0 8 19 8 19-8M5 29l19 8 19-8"/><path d="M9 33v4l15 6 15-6v-4"/>',
   db: '<ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v25c0 8 32 8 32 0V10M8 20c0 8 32 8 32 0M8 28c0 8 32 8 32 0"/>',
   archive: '<path d="M5 14h13l4 4h21l-4 22H8L5 14Zm3-3V7h17l4 4h10v4"/><path d="M20 29v-3a4 4 0 0 1 8 0v3m-10 0h12v7H18z"/>',
-  form: '<path d="M9 4h22l8 8v32H9zM31 4v9h8"/><path d="M15 19h17m-17 7h11m-11 7h8"/>',
-  reference: '<path d="M3 12h42v8a4 4 0 0 0 0 8v8H3v-8a4 4 0 0 0 0-8z"/><path d="M32 12v3m0 4v3m0 4v3m0 4v3m-17-17-2 11m8-11-2 11m-8-7h13m-14 4h13"/>',
-  mail: '<path d="m4 17 20-12 20 12v22H4z"/><path d="m4 18 20 13 20-13m-40 20 14-12m26 12L30 26"/><path d="M14 22v-8h20v8m-16-4h11"/>',
   strip: '<path d="m14 3 24 4-7 37-24-4z"/><path d="m17 9 15 2-2 8-15-2zM14 22l15 2-2 8-15-2z"/>',
   qr: '<path d="M5 5h14v14H5zM29 5h14v14H29zM5 29h14v14H5z"/><path d="M10 10h4v4h-4zm24 0h4v4h-4zm-24 24h4v4h-4zm15-11v8h7v12m4-20v7h7m-5 8h5v6"/>',
   cup: '<path d="M5 17h28v10a12 12 0 0 1-12 12h-4A12 12 0 0 1 5 27zM33 18h4a6 6 0 0 1 0 12h-5M3 43h37m-27-31c-4-4 3-5 0-9m9 9c-4-4 3-5 0-9"/>',
@@ -19,7 +16,6 @@ const symbols = {
   updream: [['phone', 'desk', 'roster'], ['server'], ['db', 'archive']],
   'updream-admin': [['roster'], ['server'], ['db']],
   naerim: [['cup'], ['cloud', 'timer']],
-  gyeongju: [['form'], ['reference'], ['mail']],
   'stack-snapshot': [['strip'], ['qr'], ['phone']]
 };
 

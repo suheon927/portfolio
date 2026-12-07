@@ -68,6 +68,3 @@
  .hero:lang(ja) .hero-copy > .hero-body { grid-row: 2; }
  .hero:lang(ja) .hero-copy > .button-row { grid-row: 3; margin-top: 8px; }
 }
-.team-evidence { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
-.team-evidence a { padding-block: 8px; }
-.compact-flow.flow-gyeongju figcaption { position: static; margin: 0 0 16px; width: auto; height: auto; clip-path: none; font-size: .86rem; color: var(--diagram-ink); }

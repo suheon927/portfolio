@@ -23,7 +23,7 @@ for(const locale of locales){
   assert.deepEqual(Object.keys(data[locale].demo.features).sort(),['updream','updream-admin']);
   data[locale].projects.forEach((p,i)=>{
     const ref=data.en.projects[i];
-    for(const field of ['id','technical','cover','stack']) assert.deepEqual(p[field],ref[field],`${locale}: ${p.id}.${field}`);
+    for(const field of ['id','cover','stack']) assert.deepEqual(p[field],ref[field],`${locale}: ${p.id}.${field}`);
     const listing = new URL(ref.store);
     if (locale === 'ja') listing.pathname = listing.pathname.replace(/^\/kr\//, '/jp/');
     assert.equal(p.store, listing.href, `${locale}: ${p.id} App Store listing`);
@@ -85,7 +85,6 @@ for(const [route,body] of html){
       assert.ok(body.includes(escape(data[locale].demo.copyFallback)),`${route}: missing localized copy fallback`);
     }
     for(const l of locales) assert.ok(body.includes(`href="/${l}/projects/${projectId}/"`),`${route}: language route not preserved`);
-    assert.ok(body.includes(data[locale].work.snapshotNote));
     const project = data[locale].projects.find(p => p.id === projectId);
     assert.ok(body.includes(`<small>v${project.captureVersion} ·`), `${route}: missing gallery release version`);
     assert.equal((body.match(/data-lightbox /g)||[]).length,data[locale].projects.find(p=>p.id===projectId).screens.length);
@@ -93,12 +92,14 @@ for(const [route,body] of html){
     assert.doesNotMatch(body, /id="contact"|href="[^"]*#contact"/);
     const hero = body.match(/<section class="hero hero--cases"[^>]*>([\s\S]+?)<\/section>/)?.[1];
     assert.ok(hero?.includes('href="#gyeongju"'));
-    assert.equal((hero.match(/class="case-plate"/g) || []).length, 2);
+    assert.equal((hero.match(/class="case-plate\b/g) || []).length, 2);
     assert.ok(await stat(resolve(root, 'assets/artwork', 'portfolio-' + locale + '.png')));
     assert.ok(hero.includes(`href="/${locale}/projects/updream/#surfaces"`));
     assert.doesNotMatch(hero, /src="[^"]*screenshots/);
     for(const project of data[locale].projects) assert.equal(body.includes(`href="/${locale}/projects/${project.id}/#demo"`),Boolean(publicDemoFor(demos,project.id)),`${route}: incorrect ${project.id} demo link`);
   }
+  const githubLinks = [...body.matchAll(/<a\b[^>]*href="(https:\/\/github\.com[^"]*)"/g)].map(match => match[1]);
+  assert.deepEqual(githubLinks, ['https://github.com/suheon927'], `${route}: use one GitHub profile link in the footer`);
   const schema=body.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1];
   JSON.parse(schema);
 }

@@ -24,8 +24,8 @@
     "secondary": "View GitHub",
     "facts": [
       {
-        "value": "41/61",
-        "label": "regular attendees who registered · Dec 2025–Nov 2026"
+        "value": "46/63",
+        "label": "Registered among those attending at least 24 youth services, as of Dec 7, 2026"
       },
       {
         "value": "2nd",
@@ -38,29 +38,37 @@
     ],
     "caseLink": "See my hackathon work",
     "role": "Computer engineering student",
-    "cases": [
-      {
-        "key": "updream",
-        "title": "UP-Dream · Group attendance",
-        "steps": [
-          "Roster",
-          "Attendance",
-          "Check permissions",
-          "Attendance by date"
+    "serviceDiagram": {
+      "title": "UP-Dream · Youth group operations",
+      "clients": [
+        [
+          "Member app",
+          "Book a room"
         ],
-        "description": "When an organizer marks attendance, the server checks their permission and updates the corresponding roster entry."
-      },
-      {
-        "key": "gyeongju",
-        "title": "Gyeongju hackathon · Workshop bookings",
-        "steps": [
-          "Booking form",
-          "Save booking number",
-          "Confirmation email"
+        [
+          "Admin website",
+          "Approve sign-ups"
         ],
-        "description": "The workshop booking flow I demonstrated in Flask. Each booking is saved in SQLite with its own number, which also appears in the confirmation email."
-      }
-    ]
+        [
+          "Admin app",
+          "Record attendance"
+        ]
+      ],
+      "server": "Shared API",
+      "rule": "Server checks permissions"
+    },
+    "bookingDiagram": {
+      "title": "Gyeongju hackathon · Workshop bookings",
+      "example": "One example booking",
+      "steps": [
+        "Book a workshop",
+        "Save the booking",
+        "Confirmation email"
+      ],
+      "input": "Dec 1 · 2 pm · 2 people",
+      "saved": "Issue a booking reference",
+      "sent": "Include the same reference"
+    }
   },
   "work": {
     "kicker": "02 / Selected work",
@@ -68,7 +76,7 @@
     "intro": "UP-Dream keeps track of attendance and room bookings. Naerim lets me compare what I changed between two cups of coffee.",
     "open": "Explore the project",
     "store": "App Store",
-    "technical": "Technical overview",
+    "technical": "Why I chose these tools",
     "back": "All projects",
     "roleLabel": "My role",
     "role": "I planned, built and released this project independently.",
@@ -81,15 +89,10 @@
     "decisions": "Technical choices",
     "ai": "How I used AI during development",
     "rights": "Bible text: permission and delivery",
-    "evidence": "Code and verification",
     "next": "Related pages and other work",
     "capture": "Captured",
-    "sourceCode": "Source code",
-    "tests": "Test results",
-    "snapshotNote": "The technical notes identify the source revisions and test dates. Each screenshot has its own capture date.",
     "homeScreenNote": "Open a project to see the screens at full size.",
     "play": "Google Play",
-    "typescriptSample": "TypeScript example and tests",
     "demoLinks": {
       "updream": "Member demo",
       "updream-admin": "Admin demo"
@@ -110,7 +113,6 @@
         "PostgreSQL"
       ],
       "store": "https://apps.apple.com/kr/app/id6797694035",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#system-structure",
       "cover": "updream-growth.png",
       "screens": [
         {
@@ -149,7 +151,6 @@
       "rights": [
         "The Korean Bible Society holds the copyright to the translation. I handled the permission process and limited access to approved members."
       ],
-      "evidence": "A public example uses one fictional attendance record and two editors. Its tests show that a stale edit cannot overwrite the change saved first.",
       "play": "https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth",
       "problem": {
         "title": "Why I built it",
@@ -157,18 +158,18 @@
       },
       "usage": {
         "title": "Sign-ups",
-        "lead": "Counted across 48 Sunday youth services, 1 December 2025 to 3 November 2026.",
+        "lead": "The reporting period covers 52 Sunday youth services from December 1, 2025 through December 7, 2026. The latest service took place on December 6.",
         "items": [
           {
-            "value": "67.2%",
-            "label": "41 of 61 regular attendees (24 or more of the 48 services) completed sign-up"
+            "value": "73.0%",
+            "label": "46 of 63 people who attended at least 24 services completed registration"
           },
           {
-            "value": "49.1%",
-            "label": "56 of the 114 people who attended at least once have signed up"
+            "value": "53.9%",
+            "label": "62 of 115 people who attended at least once completed registration"
           }
         ],
-        "note": "People are counted once each; pastors and test accounts are excluded. Sign-up means required details entered and terms accepted. Attendance comes from records saved in the app, and unrecorded weeks are not counted as absences."
+        "note": "Each attendee with a present or late record is counted once. Clergy and test accounts are excluded. Registration means the account profile was completed."
       },
       "surfaces": {
         "title": "One service, four components",
@@ -228,7 +229,6 @@
         "SwiftUI"
       ],
       "store": "https://apps.apple.com/kr/app/id6810673532",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#administrator-app",
       "cover": "updream-admin-overview.png",
       "screens": [
         {
@@ -261,7 +261,6 @@
         "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
       ],
       "rights": [],
-      "evidence": "The technical notes follow an attendance change from the organizer’s screen to the server.",
       "captureVersion": "2.1"
     },
     {
@@ -276,7 +275,6 @@
         "CloudKit"
       ],
       "store": "https://apps.apple.com/kr/app/id6808134502",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/naerim.md",
       "cover": "naerim-brewing.png",
       "screens": [
         {
@@ -320,7 +318,6 @@
         "I used Codex to help fix decimal input in brew records. During development, some locales caused a single 50.5 g pour to be saved as two pours of 50 g and 5 g. The fix removed the need to parse display text when saving, and regression tests cover 50.5 as a single value across locales."
       ],
       "rights": [],
-      "evidence": "The public Swift sample tests that rounded pours add up to the target and that a failed edit preserves the draft.",
       "captureVersion": "1.1"
     }
   ],
@@ -337,7 +334,7 @@
       {
         "title": "Running the booking flow independently",
         "tech": "Flask · SQLite",
-        "body": "I owned intake, storage and confirmation email. Flask ran that sequence and SQLite stored the booking without a separate database server."
+        "body": "One request with a date, time and group size was enough to exercise storage and email without a web page. A single Flask endpoint and a SQLite file let me run the part I owned."
       },
       {
         "title": "Member screens in UP-Dream",
@@ -349,12 +346,7 @@
         "tech": "SwiftData · CloudKit",
         "body": "SwiftData saves beans and finished brews on the device. CloudKit syncs them between the owner’s iPhone and iPad. The running timer stays on the device making the coffee."
       }
-    ],
-    "codeLabel": "Naerim · public test",
-    "codeTitle": "How much water goes into each pour?",
-    "codeBody": "One test scales a recipe with three equal pours down to 1 g. The editor rounds to tenths of a gram and gives the remainder to the last pour so the total stays at 1 g.",
-    "codeLink": "Read the implementation",
-    "testLink": "Test run"
+    ]
   },
   "teams": {
     "kicker": "01 / Team projects",
@@ -364,21 +356,22 @@
         "id": "gyeongju",
         "name": "2024 Gyeongju Regional Problem-Solving Hackathon",
         "role": "Team of three · workshop reservations · second overall",
-        "body": "We wanted visitors to explore less familiar sites, so we planned a walk where they could collect photos and turn them into a lamp at a workshop. I built the booking flow and confirmation emails.",
-        "decision": "The team’s Django form submitted the date and time in a single field. My Flask API expected JSON with separate date, time and group size fields. The form could not be sent to the API as it stood. At the hackathon I demonstrated my Flask implementation end to end, from taking a booking and saving it in SQLite to sending its confirmation email.",
-        "link": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py#L159-L207",
-        "label": "My Flask implementation",
-        "contextLink": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/60a00eb0a868fe50f91ad55ea7c6fab49755558b/null/templates/null/reser.html#L54-L76",
-        "contextLabel": "The team’s Django form"
+        "body": "Our three-person team wanted visitors to explore lesser-known places. We designed an experience where they collect photos along the way and turn them into a lamp at a workshop.",
+        "decision": "The team website used Django. With my Flask endpoint, a single booking request was enough to check storage and email delivery without the web page. I generated the reference once and used it in both the SQLite record and the confirmation email. I demonstrated that flow at the event.",
+        "event": "High school and university students in Gyeongju developed and presented solutions to local challenges such as tourism and neighborhood commerce. The main event ran from November 30 to December 1, 2024.",
+        "eventLinkLabel": "Dongguk University event notice (Korean)",
+        "retrospective": {
+          "title": "What I would change",
+          "body": "The team form sent a single date-and-time field. My API expected separate date, time and group size fields. Today I would add group size to the form, agree on one date-and-time format, and have Django save the booking once and use its reference in the email."
+        },
+        "originalName": "2024 경주 지역문제해결 해커톤"
       },
       {
         "id": "stack-snapshot",
         "name": "Stack Snapshot",
         "role": "Team of six · photo delivery APIs",
         "body": "Our event photo booth let participants take a four-frame photo home on their phones. I added QR generation and photo downloads to the team’s existing Java and Spring Boot server.",
-        "decision": "When a finished photo had no QR code, I put a test photo in the folder the QR handler read and ran it again. The QR appeared, which helped me isolate and correct the mismatch between the save and lookup paths.",
-        "link": "https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4",
-        "label": "My QR and download implementation"
+        "decision": "When a finished photo had no QR code, I put a test photo in the folder the QR handler read and ran it again. The QR appeared, which helped me isolate and correct the mismatch between the save and lookup paths."
       }
     ]
   },
@@ -403,34 +396,16 @@
         "label": "StackUp · 2nd cohort",
         "body": "Collaborative learning and programming practice · 2023"
       }
-    ],
-    "learning": "Earlier learning projects",
-    "archive": "Study archive",
-    "learningLinks": [
-      {
-        "label": "Java / Android",
-        "url": "https://github.com/suheon927/AndroidStudioProjects"
-      },
-      {
-        "label": "C / Mini games",
-        "url": "https://github.com/suheon927/MiniGames"
-      },
-      {
-        "label": "Python / Perceptrons",
-        "url": "https://github.com/suheon927/PerceptronPractice"
-      }
     ]
   },
   "footer": {
     "note": "Software engineering portfolio",
     "updated": "Updated December 2026",
-    "source": "Portfolio source",
     "top": "Back to top"
   },
   "notices": {
     "javascript": "Language links and project pages work without JavaScript. Open an image link to view its full size.",
     "bibleLink": "Korean Bible Society licensing guidance",
-    "captureSource": "Screenshot provenance",
     "previous": "Previous image",
     "next": "Next image"
   },
@@ -500,29 +475,6 @@
           [
             "Private S3",
             "Licensed Bible text"
-          ]
-        ]
-      ]
-    },
-    "gyeongju": {
-      "title": "The booking flow I demonstrated in Flask",
-      "stages": [
-        [
-          [
-            "Booking form",
-            "Date and group size"
-          ]
-        ],
-        [
-          [
-            "Save to SQLite",
-            "Assign a booking number"
-          ]
-        ],
-        [
-          [
-            "Confirmation email",
-            "Include the same number"
           ]
         ]
       ]

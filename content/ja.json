@@ -24,8 +24,8 @@
     "secondary": "GitHubを見る",
     "facts": [
       {
-        "value": "41/61",
-        "label": "2025年12月〜2026年11月の定期出席者のうち登録を完了した人数"
+        "value": "46/63",
+        "label": "2026年12月7日時点 · 日曜礼拝に24回以上出席した青年部員のうち登録を完了した人数"
       },
       {
         "value": "2位",
@@ -38,29 +38,37 @@
     ],
     "caseLink": "慶州で担当した工房予約",
     "role": "コンピュータ工学専攻",
-    "cases": [
-      {
-        "key": "updream",
-        "title": "UP-Dream · 青年部の出席管理",
-        "steps": [
-          "名簿",
-          "出席",
-          "更新権限を確認",
-          "日付別の出席簿"
+    "serviceDiagram": {
+      "title": "UP-Dream · 青年部の運営",
+      "clients": [
+        [
+          "会員アプリ",
+          "部屋を予約"
         ],
-        "description": "担当者が出席を入力すると、サーバーが更新権限を確認し、名簿の該当者に記録します。"
-      },
-      {
-        "key": "gyeongju",
-        "title": "慶州ハッカソン · 工房予約",
-        "steps": [
-          "予約フォーム",
-          "予約番号を保存",
-          "確認メール"
+        [
+          "管理者Web",
+          "登録を承認"
         ],
-        "description": "私がFlaskで実演した工房予約の流れです。予約ごとに番号を発行してSQLiteに保存し、同じ番号を確認メールに載せました。"
-      }
-    ]
+        [
+          "管理者アプリ",
+          "現場で出席を入力"
+        ]
+      ],
+      "server": "共通API",
+      "rule": "サーバーで権限を確認"
+    },
+    "bookingDiagram": {
+      "title": "慶州ハッカソン · 工房予約",
+      "example": "予約1件の例",
+      "steps": [
+        "工房に申し込む",
+        "予約を保存",
+        "確認メール"
+      ],
+      "input": "12月1日 · 14:00 · 2名",
+      "saved": "予約番号を発行",
+      "sent": "同じ番号を通知"
+    }
   },
   "work": {
     "kicker": "02 / 制作実績",
@@ -68,7 +76,7 @@
     "intro": "UP-Dreamでは青年部の出席や予約を、Naerimでは一杯ごとに変わるコーヒーの抽出条件を記録できるようにしました。",
     "open": "プロジェクトを見る",
     "store": "App Store",
-    "technical": "技術解説",
+    "technical": "技術を選んだ理由",
     "back": "プロジェクト一覧",
     "roleLabel": "担当範囲",
     "role": "個人で企画・開発し、公開しました。",
@@ -81,15 +89,10 @@
     "decisions": "技術を選んだ理由",
     "ai": "開発でAIをどう使ったか",
     "rights": "聖書本文の利用許諾と配信",
-    "evidence": "コードと検証",
     "next": "関連ページ・その他の制作",
     "capture": "撮影日",
-    "sourceCode": "ソースコード",
-    "tests": "テスト結果",
-    "snapshotNote": "技術資料には対象ソースと検証日を、画面には撮影日を記載しています。",
     "homeScreenNote": "各プロジェクトの詳細では、画面を原寸で確認できます。",
     "play": "Google Play",
-    "typescriptSample": "TypeScriptのコード・テスト",
     "demoLinks": {
       "updream": "会員向けデモ",
       "updream-admin": "管理者向けデモ"
@@ -110,7 +113,6 @@
         "PostgreSQL"
       ],
       "store": "https://apps.apple.com/jp/app/id6797694035",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#system-structure",
       "cover": "updream-growth.png",
       "screens": [
         {
@@ -149,7 +151,6 @@
       "rights": [
         "使用している韓国語聖書本文の著作権は大韓聖書公会にあります。利用許諾の手続きを自分で進め、承認された会員に限って本文を提供しています。"
       ],
-      "evidence": "架空の出席記録を二人で編集する公開サンプルです。後から届いた古い編集が先に保存した記録を上書きしないことをテストで確認できます。",
       "play": "https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth&hl=ja&gl=JP",
       "problem": {
         "title": "開発のきっかけ",
@@ -157,18 +158,18 @@
       },
       "usage": {
         "title": "登録状況",
-        "lead": "2025年12月1日から2026年11月3日まで、日曜の青年礼拝48回を対象に集計しました。",
+        "lead": "2025年12月1日から2026年12月7日までの青年部の日曜礼拝52回を集計しました。直近の礼拝は12月6日です。",
         "items": [
           {
-            "value": "67.2%",
-            "label": "48回中24回以上出席した定期出席者61名のうち41名が登録"
+            "value": "73.0%",
+            "label": "24回以上出席した63人のうち46人が登録を完了"
           },
           {
-            "value": "49.1%",
-            "label": "一度以上出席した青年114名のうち56名が登録"
+            "value": "53.9%",
+            "label": "1回以上出席した115人のうち62人が登録を完了"
           }
         ],
-        "note": "人数は重複なく数え、牧師とテスト用アカウントは除外しています。登録は必須情報の入力と規約への同意を完了したアカウントが対象です。出席はアプリに保存された記録をもとにしており、未入力の週は欠席として数えていません。"
+        "note": "出席・遅刻の記録を個人単位で数え、牧師とテスト用アカウントを除きました。登録完了はプロフィールの入力を終えた時点で判定しています。"
       },
       "surfaces": {
         "title": "一つのサービスを支える四つの構成要素",
@@ -228,7 +229,6 @@
         "SwiftUI"
       ],
       "store": "https://apps.apple.com/jp/app/id6810673532",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#administrator-app",
       "cover": "updream-admin-overview.png",
       "screens": [
         {
@@ -261,7 +261,6 @@
         "現場で出席を取る手順と必要な項目を自分で決め、SwiftUIの画面実装にAIを使いました。名簿では、未入力の人と欠席と記録した人を区別して表示します。"
       ],
       "rights": [],
-      "evidence": "技術ノートでは、現場で入力した出席がサーバーに保存されるまでを説明しています。",
       "captureVersion": "2.1"
     },
     {
@@ -276,7 +275,6 @@
         "CloudKit"
       ],
       "store": "https://apps.apple.com/jp/app/id6808134502",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/naerim.md",
       "cover": "naerim-brewing.png",
       "screens": [
         {
@@ -320,7 +318,6 @@
         "抽出記録の小数入力を直す際にCodexを使いました。開発中、一部の地域設定で1回分の50.5gが50gと5gの2回分として保存されました。表示用の文字列を保存時に読み直す処理を修正し、複数の地域設定で50.5が一つの値として残る回帰テストを追加しました。"
       ],
       "rights": [],
-      "evidence": "公開しているSwiftの例では、丸めた各回の湯量が合計と一致することと、計算に失敗しても下書きが残ることをテストしています。",
       "captureVersion": "1.1"
     }
   ],
@@ -337,7 +334,7 @@
       {
         "title": "予約機能を単独で動かす",
         "tech": "Flask · SQLite",
-        "body": "私の担当は予約の受付・保存・確認メールでした。Flaskで一連の処理を動かし、SQLiteを使って別のデータベースサーバーを用意せずに実演できました。"
+        "body": "日時と人数を含む申込みが1件あれば、画面がなくても保存とメール送信を試せました。Flaskの一つの受付処理とSQLiteのファイルで、自分の担当範囲を動かせる構成でした。"
       },
       {
         "title": "UP-Dreamの会員画面",
@@ -349,12 +346,7 @@
         "tech": "SwiftData · CloudKit",
         "body": "SwiftDataで豆や淹れた一杯を端末に保存し、CloudKitで自分のiPhoneとiPadの間で共有します。抽出中のタイマーはコーヒーを淹れている端末に残します。"
       }
-    ],
-    "codeLabel": "Naerim · 公開テスト",
-    "codeTitle": "全体の湯量を変えると、1回分はどうなるか",
-    "codeBody": "同じ量を3回注ぐレシピの合計を1gに変えるテストです。0.1g単位で配分しても合計が1gになるように、丸めた残りを最後の1回に加えます。",
-    "codeLink": "実装を見る",
-    "testLink": "テストの実行結果"
+    ]
   },
   "teams": {
     "kicker": "01 / チーム開発",
@@ -364,21 +356,22 @@
         "id": "gyeongju",
         "name": "2024年 慶州地域課題解決ハッカソン",
         "role": "3人チーム · 工房予約を担当 · 総合2位",
-        "body": "観光客にあまり知られていない場所も巡ってもらうため、そこで集めた写真でランプを作る工房体験を企画しました。私は予約の受付・保存と確認メールの送信を担当しました。",
-        "decision": "Djangoのフォームは日時を一つの項目で送ります。私のFlask APIは日付・時刻・人数をJSONで受け取るので、フォームの入力をそのまま渡せませんでした。大会では予約の受付からSQLiteへの保存、確認メールの送信までをFlask側で完結させ、その流れを実演しました。",
-        "link": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py#L159-L207",
-        "label": "自分のFlask実装",
-        "contextLink": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/60a00eb0a868fe50f91ad55ea7c6fab49755558b/null/templates/null/reser.html#L54-L76",
-        "contextLabel": "チームのDjangoフォーム"
+        "body": "私たち3人は、観光客にあまり知られていない場所も巡ってもらうため、そこで集めた写真を絵柄にして工房で自分のランプを作る体験を企画しました。",
+        "decision": "チームのWebはDjangoでした。私が作ったFlask APIは、予約を1件送れば、画面がなくても保存とメール送信を確認できました。予約番号を一度だけ発行し、SQLiteに保存した予約と確認メールに同じ番号を載せました。大会ではこの流れを実演しました。",
+        "event": "韓国・慶州の高校生と大学生が、観光や商店街など地域の課題を選び、解決策を開発して発表する大会です。本大会は2024年11月30日と12月1日に開かれました。",
+        "eventLinkLabel": "東国大学校の開催案内（韓国語）",
+        "retrospective": {
+          "title": "今、作り直すなら",
+          "body": "チームのフォームは日時を一つの値で送り、私のAPIは日付・時刻・人数を別々に受け取っていました。今ならフォームに人数欄を加え、日時の渡し方をそろえます。予約はDjango側で一度だけ保存し、その番号をメールにも使います。"
+        },
+        "originalName": "2024 경주 지역문제해결 해커톤"
       },
       {
         "id": "stack-snapshot",
         "name": "Stack Snapshot",
         "role": "6人チーム · 写真受け取り用APIを担当",
         "body": "イベントで撮った4コマ写真をスマホに保存できるフォトブースです。チームの既存のJava・Spring Bootサーバーに、QRコードの発行と写真のダウンロード用APIを追加しました。",
-        "decision": "写真は完成しているのにQRコードが出ず、発行処理が読むフォルダーにテスト写真を置いて再実行しました。QRコードが出たことで保存先と読み込み先のずれを確かめ、読み込み先を修正しました。",
-        "link": "https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4",
-        "label": "QR発行・ダウンロードの担当コミット"
+        "decision": "写真は完成しているのにQRコードが出ず、発行処理が読むフォルダーにテスト写真を置いて再実行しました。QRコードが出たことで保存先と読み込み先のずれを確かめ、読み込み先を修正しました。"
       }
     ]
   },
@@ -403,34 +396,16 @@
         "label": "StackUp · 第2期",
         "body": "仲間との学習とプログラミングの実践 · 2023"
       }
-    ],
-    "learning": "これまでの学習プロジェクト",
-    "archive": "学習記録",
-    "learningLinks": [
-      {
-        "label": "Java / Android",
-        "url": "https://github.com/suheon927/AndroidStudioProjects"
-      },
-      {
-        "label": "C / ミニゲーム",
-        "url": "https://github.com/suheon927/MiniGames"
-      },
-      {
-        "label": "Python / パーセプトロン",
-        "url": "https://github.com/suheon927/PerceptronPractice"
-      }
     ]
   },
   "footer": {
     "note": "ソフトウェア開発のポートフォリオ",
     "updated": "2026年12月更新",
-    "source": "ポートフォリオのソース",
     "top": "ページの先頭へ"
   },
   "notices": {
     "javascript": "言語の切り替えとプロジェクトページはJavaScriptなしでも利用できます。画像のリンクを開くと原寸で表示されます。",
     "bibleLink": "Korean Bible Societyの利用許諾に関する案内",
-    "captureSource": "スクリーンショットの出典",
     "previous": "前の画像",
     "next": "次の画像"
   },
@@ -500,29 +475,6 @@
           [
             "非公開S3",
             "利用許諾を得た聖書本文"
-          ]
-        ]
-      ]
-    },
-    "gyeongju": {
-      "title": "私がFlaskで実演した予約の流れ",
-      "stages": [
-        [
-          [
-            "予約の受付",
-            "日時と人数を入力"
-          ]
-        ],
-        [
-          [
-            "SQLiteに保存",
-            "予約ごとに番号を発行"
-          ]
-        ],
-        [
-          [
-            "確認メール",
-            "同じ予約番号を記載"
           ]
         ]
       ]
