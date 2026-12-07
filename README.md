@@ -6,7 +6,9 @@ Personal portfolio at **[yisuheon.dev](https://yisuheon.dev/)**.
 - [日本語](https://yisuheon.dev/ja/)
 - [English](https://yisuheon.dev/en/)
 
-Three released apps, their screenshots and engineering case studies, public implementation samples, team projects, and education. Content is based on the [GitHub portfolio](https://github.com/suheon927/suheon927).
+Submitted résumés link to **https://yisuheon.dev/ja/**. Keep this exact path as the Japanese home page when updating content or design.
+
+UP-Dream service architecture, workshop reservations for the Gyeongju hackathon, team photo delivery, and the Naerim coffee journal. Content is based on the [GitHub portfolio](https://github.com/suheon927/suheon927).
 
 ## Edit and build
 

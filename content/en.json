@@ -3,7 +3,7 @@
   "name": "Yi Suheon",
   "meta": {
     "title": "Yi Suheon — Software Engineer",
-    "description": "I plan, build, ship, and operate mobile apps and the backend behind them. Explore UP-Dream — iOS and Android member app, admin web, and admin app, used every week — and Naerim."
+    "description": "Yi Suheon's software projects include a community service, workshop reservations for a Gyeongju hackathon, a team photo booth and a coffee journal."
   },
   "nav": {
     "work": "Work",
@@ -18,71 +18,75 @@
   },
   "hero": {
     "kicker": "Software engineer · Korean & Japanese · Korea → Japan",
-    "title": "From an everyday need\nto an app people can use.",
-    "body": "I’m Yi Suheon. I take products from planning and design through development, release, and operation. I built and run UP-Dream, used every week by a church youth group, as a member app on iOS and Android, an admin web console, a native admin app, and a shared API. Japanese is my second native language.",
-    "primary": "Explore my work",
+    "title": "Hi, I’m Yi Suheon.\nI build software.",
+    "body": "I brought attendance and room bookings together for a church youth group, then revised the roster after hearing from its organizers. At a hackathon in Gyeongju, my three-person team designed a walking tour with a workshop visit. I built the reservation flow.",
+    "primary": "Explore the UP-Dream service",
     "secondary": "View GitHub",
     "facts": [
       {
         "value": "41/61",
-        "label": "regular attendees registered for UP-Dream"
+        "label": "regular attendees who registered · Dec 2025–Nov 2026"
       },
       {
-        "value": "4",
-        "label": "Store listings across two products · App Store 3, Google Play 1"
+        "value": "2nd",
+        "label": "Gyeongju Regional Problem-Solving Hackathon · team of three, 2024"
       },
       {
         "value": "N1",
         "label": "Native-level Japanese · one year at Tokyo City University"
       }
     ],
-    "caseLink": "Account merge case study"
+    "caseLink": "My hackathon contribution"
   },
   "work": {
     "kicker": "01 / Selected work",
-    "title": "Built for real routines.",
-    "intro": "Two products, four store-released apps. Each case study connects the interface to the decisions behind it.",
+    "title": "Independent projects",
+    "intro": "UP-Dream keeps track of attendance and room bookings. Naerim lets me compare what I changed between two cups of coffee.",
     "open": "Explore the project",
     "store": "App Store",
     "technical": "Technical overview",
     "back": "All projects",
     "roleLabel": "My role",
-    "role": "Independent planning, design, development, and release",
+    "role": "Independent project. I planned, developed and released it. My use of AI is described below.",
     "stackLabel": "Core stack",
     "screens": "Inside the app",
     "screenNote": "Development and review captures with synthetic demo data. Dates are shown below; later App Store builds may look different.",
     "fullImage": "View full-size image",
     "closeImage": "Close image",
     "architecture": "How it fits together",
-    "decisions": "Decisions behind the interface",
-    "ai": "How I used AI",
+    "decisions": "Technical choices",
+    "ai": "How I used AI during development",
     "rights": "Bible text: permission and delivery",
     "evidence": "Code and verification",
-    "next": "More work",
+    "next": "Related pages and other work",
     "capture": "Captured",
     "sourceCode": "Source code",
-    "tests": "Tests and CI",
-    "snapshotNote": "Engineering details reflect source reviewed on September 17, 2026. App Store releases may contain an earlier subset.",
+    "tests": "Test results",
+    "snapshotNote": "The technical notes identify the source revisions and test dates. Each screenshot has its own capture date.",
     "homeScreenNote": "Screenshots use synthetic demo data. Project pages include capture dates and full-size views.",
     "play": "Google Play",
-    "typescriptSample": "TypeScript example and tests"
+    "typescriptSample": "TypeScript example and tests",
+    "demoLinks": {
+      "updream": "Member demo",
+      "updream-admin": "Admin demo"
+    }
   },
   "projects": [
     {
       "id": "updream",
-      "name": "UP-Dream",
-      "eyebrow": "Member app · iOS & Android",
-      "tagline": "A place for community, reflection, and the next small step.",
-      "description": "A church youth-group service bringing attendance, announcements, schedules, room reservations, prayer requests, personal reflection, and Bible reading into one place. I released the member app on iOS and Android and built and run the shared backend used by the admin web and admin app.",
+      "name": "UP-Dream community service",
+      "eyebrow": "Community operations · independent project",
+      "tagline": "Members book rooms. Organizers take attendance on site and manage the roster on the web.",
+      "description": "I built and operate the member apps for iOS and Android, the admin website and iOS app, and the server and API they share. After release, organizers asked to see members by attendance frequency, so I added that view to the roster.",
       "stack": [
         "TypeScript",
-        "SwiftUI",
+        "React",
         "React Native",
-        "Expo",
+        "SwiftUI",
         "PostgreSQL"
       ],
       "store": "https://apps.apple.com/kr/app/id6797694035",
-      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#member-app",
+      "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#system-structure",
       "cover": "updream-growth.png",
       "screens": [
         {
@@ -108,31 +112,30 @@
       "flowNote": "The member app, admin web, and admin app share one backend. Database records and licensed Bible text have separate storage and access boundaries.",
       "decisions": [
         {
-          "title": "Recover a session without losing trust",
-          "body": "Startup distinguishes temporary connection failures from invalid credentials. Refreshes can retain the last useful screen, while account or permission changes discard old data and invalidate delayed responses."
+          "title": "Sharing the first release across platforms",
+          "body": "I chose React Native and Expo for the first member release so I could share screens and logic across iOS and Android. The iOS member app moved to SwiftUI in v2.0 in November 2026. Android continues to use React Native."
         },
         {
-          "title": "Make concurrent attendance edits explicit",
-          "body": "Attendance writes use an expected version to detect conflicting edits. The server rechecks authority after acquiring a workflow lock, and commits the record, revision, and audit history together."
+          "title": "When two organizers edit attendance",
+          "body": "The server compares the version an organizer opened with the current version. If they match, a single PostgreSQL transaction saves the attendance entry and its change history together."
         },
         {
-          "title": "Refresh through the permission boundary",
-          "body": "Realtime messages signal that something changed. Clients fetch the actual records again through the API so current permissions apply. Coalescing and short jitter windows limit redundant requests."
+          "title": "Serving licensed text",
+          "body": "The license limits access to approved members, so the text is stored in private S3 storage. When a member requests it, the API checks approval before returning the text."
         }
       ],
       "ai": [
-        "I used Claude Code and Codex for scoped frontend work and integration. In the general-member faith-garden update, Claude Code prepared the initial growth and mission-screen changes; Codex handled the home screen, shared theme, calendar and reading-flow refinements, and integration checks.",
-        "ImageGen supplied static garden and mission-letter illustrations. For that update, I implemented the text, buttons, record indicators, and interactions in React Native. The screenshots here show the earlier interface for young-adult members. I define the product requirements and release scope."
+        "Opening the gratitude journal felt slow, so I proposed loading it during startup. We considered what would happen if someone opened it before the response arrived. Codex implemented the change so the screen could await the request already in progress. With a deliberately delayed response, the journal appeared after a single fetch.",
+        "I also used Codex to write tests for server-side field encryption. With synthetic values, the tests check that the original text can be recovered and that decryption fails when the ciphertext is modified."
       ],
       "rights": [
-        "I handled the copyright review and the work to secure permission for the Korean 개역개정 translation used in UP-Dream. The project checklist records permission confirmation. Copyright remains with the Korean Bible Society, and the supporting documents are retained privately.",
-        "The reader provides all 66 books to approved members. The full text stays outside the app bundle and public repository, is delivered from private AWS S3 through an authenticated API, and is checked for integrity. The app displays copyright notices and uses an account-specific temporary cache that is cleared on logout and account changes."
+        "The Korean Bible Society holds the copyright to the translation. I handled the permission process and limited access to approved members."
       ],
-      "evidence": "The technical overview documents source boundaries, design trade-offs, and dated test results, including session recovery, cache isolation, concurrent writes, and a fix for a crash during Android’s first layout. A runnable TypeScript example demonstrates what happens when two edits target the same attendance record.",
+      "evidence": "A public example uses one fictional attendance record and two editors. Its tests show that a stale edit cannot overwrite the change saved first.",
       "play": "https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth",
       "problem": {
         "title": "Why I built it",
-        "body": "Room bookings lived on a shared Naver calendar and communication in a KakaoTalk open chat, so information was scattered. UP-Dream brings announcements, schedules, reservations, attendance, and prayer requests into one service, with sign-up gated by roster verification and administrator approval."
+        "body": "The group kept attendance in Google Sheets, room bookings in Naver Calendar and notices in KakaoTalk. People already had attendance records before they signed up, so their new logins needed to connect to their existing roster entries."
       },
       "usage": {
         "title": "Sign-ups",
@@ -156,69 +159,43 @@
           {
             "name": "Member app",
             "platform": "iOS · Android",
-            "body": "Announcements, schedules, reservations, attendance, prayer requests, and QT and Bible reading for every member. I built the first iOS and Android releases with React Native and Expo. The iOS member app moved to SwiftUI with version 2.0 in November 2026. Android continues to use React Native and Expo.",
-            "stack": "iOS (SwiftUI) · Android (React Native / Expo)"
+            "body": "Members read notices and book available rooms. The first release shared screens across platforms. Today iOS uses SwiftUI and Android uses React Native."
           },
           {
             "name": "Admin web",
             "platform": "Browser",
-            "body": "Heavier desk work: sign-up approvals, member records, and account merges. Uses two-step verification.",
-            "stack": "TypeScript · React"
+            "body": "Organizers compare roster entries side by side to approve registrations and link duplicate accounts."
           },
           {
             "name": "Admin app",
             "platform": "iPhone · iPad",
-            "body": "Quick on-site work such as Sunday attendance. Face ID or Touch ID on entry, showing only the actions the server allows.",
-            "stack": "Swift · SwiftUI"
+            "body": "Quick on-site work such as Sunday attendance. Face ID or Touch ID on entry, showing only the actions the server allows."
           },
           {
-            "name": "Shared API",
+            "name": "Server and shared API",
             "platform": "AWS ECS Fargate",
-            "body": "Sessions, permissions, and business rules for all three clients in one place. Attendance changes are saved in transactions.",
-            "stack": "TypeScript · PostgreSQL · S3"
+            "body": "All three clients send requests to the same server, which checks permissions and saves attendance. I packaged the server with its runtime as a container and run it on ECS Fargate."
           }
         ],
-        "note": "I also run the service website, its terms, privacy and child-safety policies, the in-app account-deletion flow, and the copyright permission for the Bible text.",
+        "note": "I continue to maintain the roster and attendance features, including changes requested by organizers.",
         "site": "https://updream.church",
-        "siteLabel": "Service website"
-      },
-      "aiSteps": {
-        "title": "How I work with AI",
-        "items": [
-          "I define the requirement myself, starting from beta feedback and operating needs.",
-          "I set the scope: which screens may change and which logic must not be touched.",
-          "I delegate implementation: scoped frontend work and integration with Claude Code and Codex.",
-          "I verify against data and permission rules, with regression tests and CI.",
-          "I record where the AI was wrong and fix it myself.",
-          "I keep the hard calls: identity, permissions, concurrency, and release scope."
-        ]
+        "siteLabel": "Service website",
+        "adminLabel": "Admin app details"
       },
       "aiCase": {
-        "title": "When the AI was wrong: account merging in the admin web",
+        "title": "Two logins, one attendance history",
         "parts": [
           {
             "label": "Situation",
-            "body": "The same member had signed in with two different OAuth providers (for example Kakao and Apple), leaving two accounts. Their roster record already held attendance history, and the admin web had to merge the accounts without losing it."
+            "body": "One member had two logins. Their roster entry already contained attendance from before sign-up."
           },
           {
-            "label": "What I delegated",
-            "body": "The account-merge feature in the admin web was implemented with an AI coding tool."
+            "label": "What I checked",
+            "body": "The first AI-assisted implementation moved data between login accounts. It found likely duplicates, but the attendance history still did not appear under the intended member."
           },
           {
-            "label": "What failed",
-            "body": "Finding likely duplicate accounts worked. Running the merge did not: the accounts stayed separate, and attendance remained attached to the wrong account."
-          },
-          {
-            "label": "Cause",
-            "body": "The AI-generated merge treated the OAuth account as the unit and moved data from one account to another. Attendance, however, belongs to the roster record, not the login account. Because the merge ignored where the data was actually attached, account fields moved while attendance stayed behind."
-          },
-          {
-            "label": "Fix: change the axis",
-            "body": "I rebuilt the merge around the roster record as the single identity for a person. Each OAuth account is merged in as a login method attached to that record. Attendance was already attached to the roster record, so it never has to move or be rewritten."
-          },
-          {
-            "label": "What changed in how I work",
-            "body": "Account and permission code is hard to undo when it goes wrong, so I no longer accept AI output there as-is; I edit and review it myself. AI handles clearly scoped screen work, and decisions about identity and permissions stay with me."
+            "label": "Design change",
+            "body": "I used the roster entry as the person's identity and linked both login methods to it. Existing attendance stays with that entry."
           }
         ]
       }
@@ -226,14 +203,11 @@
     {
       "id": "updream-admin",
       "name": "UP-Dream Admin",
-      "eyebrow": "Native admin app · iPhone & iPad",
-      "tagline": "The right tools for the people looking after a community.",
-      "description": "A native iPhone and iPad app for sign-up approvals, attendance, and daily operations. Desk work belongs to the admin web and on-site work to this app, with an administrator-only session, biometric sign-in, and server-defined action permissions.",
+      "eyebrow": "Part of the UP-Dream service",
+      "tagline": "An app for organizers taking attendance on site.",
+      "description": "Organizers use this iPhone and iPad app to mark attendance on site. They use the admin website at a desk to approve registrations and link duplicate accounts.",
       "stack": [
-        "Swift",
-        "SwiftUI",
-        "URLSession",
-        "Keychain"
+        "SwiftUI"
       ],
       "store": "https://apps.apple.com/kr/app/id6810673532",
       "technical": "https://github.com/suheon927/suheon927/blob/main/docs/updream.md#administrator-app",
@@ -262,36 +236,30 @@
       "flowNote": "The interface reflects server-provided capabilities. The API checks authorization again when reading or changing records.",
       "decisions": [
         {
-          "title": "Keep administrator sessions separate",
-          "body": "Device-only Keychain storage and an ephemeral URLSession reduce retained session data. Relaunching the app requires fresh authorized reads instead of restoring a persistent offline management cache."
+          "title": "When a different organizer signs in",
+          "body": "A roster requested by the previous organizer can arrive late. The app discards it if the signed-in organizer has changed."
         },
         {
-          "title": "Reject responses from a previous session",
-          "body": "Requests capture a session generation. A delayed response is discarded when it belongs to an earlier session or permission scope."
-        },
-        {
-          "title": "Preserve the meaning of attendance data",
-          "body": "Unmarked records remain distinct from absences. Attendance analysis requires enough observation history before classifying a change, while conflicting edits have an explicit outcome."
+          "title": "An unmarked day stays unmarked",
+          "body": "A day when attendance has yet to be taken remains unmarked. Only an explicit absence counts as an absence."
         }
       ],
       "ai": [
-        "I used AI assistance for the SwiftUI frontend, including screen implementation and presentation. I defined the operational workflows and interface requirements.",
-        "I edit and review account and permission code myself rather than accepting AI output as-is. The account-merge case on the UP-Dream page explains why."
+        "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
       ],
       "rights": [],
-      "evidence": "The technical overview connects native session handling, API authorization, and attendance behavior to selected XCTest and policy checks. It distinguishes executed checks from source review."
+      "evidence": "The technical notes follow an attendance change from the organizer’s screen to the server."
     },
     {
       "id": "naerim",
       "name": "Naerim · 내림",
       "eyebrow": "Native coffee journal",
-      "tagline": "Remember what made this cup worth making again.",
-      "description": "A native coffee journal for recording brews, keeping recipes, and comparing the conditions behind each cup. I built and released the app for iPhone and iPad, with Korean, English, and Japanese localization.",
+      "tagline": "What changed between yesterday’s cup and today’s?",
+      "description": "I wanted to remember how I arrived at a cup I liked. I can reuse the beans and recipe from a previous brew, change just the water quantity and compare the results.",
       "stack": [
-        "Swift",
         "SwiftUI",
         "SwiftData",
-        "WidgetKit"
+        "CloudKit"
       ],
       "store": "https://apps.apple.com/kr/app/id6808134502",
       "technical": "https://github.com/suheon927/suheon927/blob/main/docs/naerim.md",
@@ -320,89 +288,92 @@
         }
       ],
       "flow": [
-        "SwiftUI · editable value drafts",
-        "Session coordinator · repositories",
-        "SwiftData · JSON checkpoints"
+        "Edit brewing conditions in SwiftUI",
+        "Save beans, recipes and completed brews with SwiftData",
+        "Sync saved records through a private CloudKit database"
       ],
-      "flowNote": "The interface edits value types. Repositories own persistence, while a shared coordinator manages an active or unsaved brew across app windows.",
+      "flowNote": "Saved records can be read on devices using the same iCloud account. A recovery file on the brewing device holds the running timer and unsaved notes.",
       "decisions": [
         {
-          "title": "Keep the past independent of the catalog",
-          "body": "A brew captures its recipe and equipment values as a historical snapshot. Editing or deleting catalog entries does not redefine the conditions of an earlier cup."
+          "title": "Keeping yesterday’s brew intact",
+          "body": "When I save a brew, I copy the recipe and equipment values into that record. Editing the recipe later leaves yesterday’s water quantity intact."
         },
         {
-          "title": "Recover unfinished work",
-          "body": "A monotonic clock tracks elapsed time and atomic JSON checkpoints support relaunch recovery. Saving a result and removing its checkpoint are reconciled so a retry can recognize an already stored brew."
+          "title": "Reopening the app during a brew",
+          "body": "I keep a local JSON checkpoint for the running timer and notes so a brew can resume when the app reopens. Recovery checks whether that brew was already saved."
         },
         {
           "title": "Validate before replacing the draft",
-          "body": "Recipe scaling checks overflow, non-finite values, and rounding residuals before producing a replacement. A failed adjustment preserves the original draft. This case is available as a standalone Swift package."
+          "body": "When the target water changes, the editor scales each pour and checks that the rounded amounts add up. A failed edit preserves the original draft."
         }
       ],
       "ai": [
-        "I used Codex for bounded development tasks. For the brew-entry refinement, I requested a simpler flow based on individually selected measurements. The implementation preserved missing values, target versus actual water amounts, and the separation between new drafts and previous results.",
-        "I define product behavior, choose which changes to accept, and own release decisions. Builds, XCTest results, UI checks, and source snapshots document what was verified. Brewing and comparison use native Swift data and calculation logic."
+        "I used Codex to help fix decimal input in brew records. During development, some locales caused a single 50.5 g pour to be saved as two pours of 50 g and 5 g. The fix removed the need to parse display text when saving, and regression tests cover 50.5 as a single value across locales."
       ],
       "rights": [],
-      "evidence": "The public recipe-validation package has 14 passing tests, including 324 deterministic ratio-and-target combinations, and a successful GitHub Actions run. The full app’s separate, dated verification is documented in its technical overview."
+      "evidence": "The public Swift sample tests that rounded pours add up to the target and that a failed edit preserves the draft."
     }
   ],
   "engineering": {
-    "kicker": "02 / Engineering",
-    "title": "Technology, with a purpose.",
-    "intro": "The tools I use, connected to work you can inspect.",
+    "kicker": "03 / Engineering",
+    "title": "Why I used these tools",
+    "intro": "Each choice below follows a requirement from the project.",
     "groups": [
       {
-        "title": "Native interfaces",
-        "tech": "Swift · SwiftUI · Observation",
-        "body": "I built Naerim and the UP-Dream admin app with SwiftUI. In November 2026, I also moved the UP-Dream iOS member app to SwiftUI with version 2.0."
+        "title": "Member screens in UP-Dream",
+        "tech": "React Native",
+        "body": "The first release needed the same features on iOS and Android. A shared codebase let me develop those screens for both."
       },
       {
-        "title": "Data that keeps its meaning",
-        "tech": "SwiftData · Foundation · SQL",
-        "body": "Historical brew snapshots, explicit saves, session recovery, and transactional attendance changes."
+        "title": "UP-Dream admin web and server",
+        "tech": "React · TypeScript",
+        "body": "I built the roster comparison screen in React. The web and mobile apps edit the same records, so a shared TypeScript API checks whether each change is allowed."
       },
       {
-        "title": "Connected services",
-        "tech": "TypeScript · React Native · React · PostgreSQL",
-        "body": "UP-Dream member app on iOS and Android, admin web, shared APIs, and permission-checked data access."
+        "title": "Workshop bookings",
+        "tech": "Flask · SQLite",
+        "body": "The team used Django for its web app. On my branch, Flask received bookings and SQLite saved them to a file. The booking flow ran without a separate database server."
       },
       {
-        "title": "Delivery and verification",
-        "tech": "GitHub Actions · XCTest · AWS ECS Fargate",
-        "body": "Recorded regression checks, container deployment configuration, and source-linked release evidence."
+        "title": "Brew history across devices",
+        "tech": "SwiftData · CloudKit",
+        "body": "SwiftData saves beans and finished brews on the device. CloudKit syncs them between the owner’s iPhone and iPad. The running timer stays on the device making the coffee."
       }
     ],
-    "codeLabel": "A small piece you can run",
-    "codeTitle": "Recipe quantity validation",
-    "codeBody": "Explore Naerim’s numeric boundaries, proportional water scaling, and draft preservation in a standalone Swift package.",
+    "codeLabel": "Naerim · public test",
+    "codeTitle": "How much water goes into each pour?",
+    "codeBody": "One test scales a recipe with three equal pours down to 1 g. The editor rounds to tenths of a gram and gives the remainder to the last pour so the total stays at 1 g.",
     "codeLink": "Read the implementation",
-    "testLink": "See the passing CI run"
+    "testLink": "Test run"
   },
   "teams": {
-    "kicker": "03 / Collaboration",
-    "title": "Work built with others.",
+    "kicker": "02 / Team projects",
+    "title": "My contributions on a team",
     "items": [
       {
-        "name": "Stack Snapshot",
-        "role": "Backend contributor · six-person team",
-        "body": "Implemented QR generation and photo-download functionality for an event photo-booth service. The team used Java, Spring Boot, JPA, and MySQL.",
-        "link": "https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4",
-        "label": "See my contribution"
+        "id": "gyeongju",
+        "name": "2024 Gyeongju Regional Problem-Solving Hackathon",
+        "role": "Team of three · workshop reservations · second overall",
+        "body": "We wanted visitors to explore less familiar sites, so we planned a walk where they could collect photos and turn them into a lamp at a workshop. I built the booking flow and confirmation emails.",
+        "decision": "An email address alone cannot identify which of two bookings a customer is asking about. I stored a reference number with each reservation and included it in the confirmation.",
+        "link": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py",
+        "label": "Reservation code on my branch"
       },
       {
-        "name": "Gyeongju Hackathon 2024",
-        "role": "Reservation feature developer · Team Null",
-        "body": "Visitors collected photos around the city and used them to make a lamp at a workshop. The team used Django for the web app. On my branch, I used Flask to take workshop reservations and send confirmation emails. Our team placed second overall.",
-        "link": "https://github.com/Dongguk-Developer/2024hackathon_null",
-        "label": "Explore the team project"
+        "id": "stack-snapshot",
+        "name": "Stack Snapshot",
+        "role": "Team of six · photo delivery APIs",
+        "body": "Our event photo booth let participants take a four-frame photo home on their phones. I added QR generation and photo downloads to the team’s existing Java and Spring Boot server.",
+        "decision": "When a finished photo had no QR code, I put a test photo in the folder the QR handler read and ran it again. The QR appeared, which helped me isolate and correct the mismatch between the save and lookup paths.",
+        "link": "https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4",
+        "label": "My QR and download implementation"
       }
     ]
   },
   "about": {
     "kicker": "04 / About",
-    "title": "Curious about how things work.\nCareful about how they feel.",
-    "body": "I study Computer Engineering at Dongguk University WISE. I lived in Japan from 2001 to 2014 and speak Japanese at a native level, and a year in the Faculty of Information Technology at Tokyo City University shaped my goal of working as a software engineer in Japan. I enjoy turning a familiar routine into software that is easier to use and easier to maintain.",
+    "title": "Studying and working in Korea and Japan",
+    "body": "I study computer engineering at Dongguk University WISE. I grew up in Japan and returned as an exchange student at Tokyo City University. During my exchange I trained new staff at Doutor Coffee in Todoroki. I’m looking for software engineering roles in Japan.",
     "timeline": [
       {
         "label": "Dongguk University WISE",
@@ -447,7 +418,7 @@
   },
   "footer": {
     "note": "Designed and developed by Yi Suheon.",
-    "updated": "Updated November 2026",
+    "updated": "Updated December 2026",
     "source": "Portfolio source",
     "top": "Back to top"
   },

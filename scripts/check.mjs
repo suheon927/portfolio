@@ -41,6 +41,10 @@ for(const locale of locales){
 const routes=['/',...locales.flatMap(l=>[`/${l}/`,...data[l].projects.map(p=>`/${l}/projects/${p.id}/`)])];
 const html=new Map();
 for(const route of routes) html.set(route,await readFile(resolve(root,'.'+route,'index.html'),'utf8'));
+// This is the address already printed on submitted résumés.
+const japaneseHome = html.get('/ja/');
+assert.ok(japaneseHome?.includes('<link rel="canonical" href="https://yisuheon.dev/ja/">'), 'Keep the submitted Japanese home URL');
+assert.doesNotMatch(japaneseHome, /<meta[^>]+http-equiv=["']refresh["']/i);
 let links=0,images=0;
 for(const [route,body] of html){
   const locale=route==='/'?'ko':route.split('/')[1];

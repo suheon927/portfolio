@@ -22,9 +22,9 @@ export function publicDemoFor(demos, id) {
   return projectIds.includes(id) && demos[id]?.enabled === true ? demos[id] : null;
 }
 
-export function demoCardLink(content, project, demos) {
+export function demoCardLink(content, project, demos, label = content.demo.link) {
   if (!publicDemoFor(demos, project.id)) return '';
-  return `<a class="text-link demo-card-link" href="/${content.locale}/projects/${project.id}/#demo">${escape(content.demo.link)} <span aria-hidden="true">→</span></a>`;
+  return `<a class="text-link demo-card-link" href="/${content.locale}/projects/${project.id}/#demo">${escape(label)} <span aria-hidden="true">→</span></a>`;
 }
 
 export function demoSection(content, project, demos) {
