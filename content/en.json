@@ -6,21 +6,21 @@
     "description": "Yi Suheon's software projects include a community service, workshop reservations for a Gyeongju hackathon, a team photo booth and a coffee journal."
   },
   "nav": {
-    "work": "Work",
+    "work": "Personal projects",
     "engineering": "Engineering",
     "about": "About",
-    "contact": "Contact",
     "language": "Choose language",
     "menu": "Open navigation",
     "closeMenu": "Close navigation",
     "skip": "Skip to content",
-    "home": "Home"
+    "home": "Home",
+    "teams": "Team projects"
   },
   "hero": {
-    "kicker": "Software engineer · Korean & Japanese · Korea → Japan",
-    "title": "Hi, I’m Yi Suheon.\nI build software.",
-    "body": "I brought attendance and room bookings together for a church youth group, then revised the roster after hearing from its organizers. At a hackathon in Gyeongju, my three-person team designed a walking tour with a workshop visit. I built the reservation flow.",
-    "primary": "Explore the UP-Dream service",
+    "kicker": "Dongguk University WISE",
+    "title": "Suheon Yi",
+    "body": "I spent my childhood in Japan and now study computer engineering in Korea. I worked with organizers at my church to improve the attendance roster. At a hackathon in Gyeongju, two teammates and I designed a visitor experience, and I built its workshop booking flow.",
+    "primary": "Explore the youth group service",
     "secondary": "View GitHub",
     "facts": [
       {
@@ -33,13 +33,37 @@
       },
       {
         "value": "N1",
-        "label": "Native-level Japanese · one year at Tokyo City University"
+        "label": "Japanese proficiency test · Exchange at Tokyo City University"
       }
     ],
-    "caseLink": "My hackathon contribution"
+    "caseLink": "See my hackathon work",
+    "role": "Computer engineering student",
+    "cases": [
+      {
+        "key": "updream",
+        "title": "UP-Dream · Group attendance",
+        "steps": [
+          "Roster",
+          "Attendance",
+          "Check permissions",
+          "Attendance by date"
+        ],
+        "description": "When an organizer marks attendance, the server checks their permission and updates the corresponding roster entry."
+      },
+      {
+        "key": "gyeongju",
+        "title": "Gyeongju hackathon · Workshop bookings",
+        "steps": [
+          "Booking form",
+          "Save booking number",
+          "Confirmation email"
+        ],
+        "description": "The workshop booking flow I demonstrated in Flask. Each booking is saved in SQLite with its own number, which also appears in the confirmation email."
+      }
+    ]
   },
   "work": {
-    "kicker": "01 / Selected work",
+    "kicker": "02 / Selected work",
     "title": "Independent projects",
     "intro": "UP-Dream keeps track of attendance and room bookings. Naerim lets me compare what I changed between two cups of coffee.",
     "open": "Explore the project",
@@ -47,10 +71,10 @@
     "technical": "Technical overview",
     "back": "All projects",
     "roleLabel": "My role",
-    "role": "Independent project. I planned, developed and released it. My use of AI is described below.",
+    "role": "I planned, built and released this project independently.",
     "stackLabel": "Core stack",
     "screens": "Inside the app",
-    "screenNote": "Development and review captures with synthetic demo data. Dates are shown below; later App Store builds may look different.",
+    "screenNote": "Captured from simulator builds of the listed releases, using fictional data.",
     "fullImage": "View full-size image",
     "closeImage": "Close image",
     "architecture": "How it fits together",
@@ -63,7 +87,7 @@
     "sourceCode": "Source code",
     "tests": "Test results",
     "snapshotNote": "The technical notes identify the source revisions and test dates. Each screenshot has its own capture date.",
-    "homeScreenNote": "Screenshots use synthetic demo data. Project pages include capture dates and full-size views.",
+    "homeScreenNote": "Open a project to see the screens at full size.",
     "play": "Google Play",
     "typescriptSample": "TypeScript example and tests",
     "demoLinks": {
@@ -91,25 +115,19 @@
       "screens": [
         {
           "file": "updream-growth.png",
-          "title": "Reflection, made visible",
-          "alt": "UP-Dream monthly gratitude and Bible-reflection records with synthetic demo data",
-          "body": "Review gratitude and Bible-reflection (QT) entries by date and return to the relevant recording flow.",
-          "date": "2026-08-22"
+          "title": "Monthly reflection log",
+          "alt": "Monthly reading and gratitude journal activity in the member app",
+          "body": "Check this month’s entries and open today’s gratitude journal.",
+          "date": "2026-12-07"
         },
         {
           "file": "updream-bible.png",
-          "title": "A considered reading experience",
-          "alt": "UP-Dream Bible entry with chapter navigation, bookmarks, and copyright information",
-          "body": "Choose a book and chapter, return to bookmarks, and read the copyright and permission notice.",
-          "date": "2026-08-22"
+          "title": "Bible bookshelf",
+          "alt": "Search and a bookshelf of all 66 books in the member app",
+          "body": "Choose a book and use its marker to see reading progress.",
+          "date": "2026-12-07"
         }
       ],
-      "flow": [
-        "Member app (SwiftUI on iOS, React Native on Android) · React admin web · SwiftUI admin app",
-        "TypeScript API checking authentication and permissions",
-        "PostgreSQL · private S3"
-      ],
-      "flowNote": "The member app, admin web, and admin app share one backend. Database records and licensed Bible text have separate storage and access boundaries.",
       "decisions": [
         {
           "title": "Sharing the first release across platforms",
@@ -177,7 +195,6 @@
             "body": "All three clients send requests to the same server, which checks permissions and saves attendance. I packaged the server with its runtime as a container and run it on ECS Fargate."
           }
         ],
-        "note": "I continue to maintain the roster and attendance features, including changes requested by organizers.",
         "site": "https://updream.church",
         "siteLabel": "Service website",
         "adminLabel": "Admin app details"
@@ -198,7 +215,8 @@
             "body": "I used the roster entry as the person's identity and linked both login methods to it. Existing attendance stays with that entry."
           }
         ]
-      }
+      },
+      "captureVersion": "2.2.1"
     },
     {
       "id": "updream-admin",
@@ -216,22 +234,17 @@
         {
           "file": "updream-admin-overview.png",
           "title": "Daily operations on iPhone",
-          "alt": "UP-Dream Admin iPhone overview with synthetic approval and attendance counts",
-          "body": "Outstanding approvals, attendance summaries, and shortcuts provide entry points into daily work. All displayed figures are test fixtures.",
-          "date": "2026-09-10"
+          "alt": "Admin dashboard with a pending registration and recent attendance",
+          "body": "An organizer can check pending approvals and open attendance entry.",
+          "date": "2026-12-07"
         },
         {
           "file": "updream-admin-ipad.png",
-          "title": "A larger view on iPad",
-          "alt": "UP-Dream Admin iPad operations overview with synthetic test data",
-          "body": "The same operational information uses the larger display. Counts illustrate the interface and are not service usage metrics.",
-          "date": "2026-09-10"
+          "title": "Mark attendance on iPad",
+          "alt": "Attendance roster with date, group and individual service choices",
+          "body": "Choose the date and group, then record which service each person attended.",
+          "date": "2026-12-07"
         }
-      ],
-      "flow": [
-        "SwiftUI administrator app",
-        "Capability-checked shared API",
-        "PostgreSQL domain records"
       ],
       "flowNote": "The interface reflects server-provided capabilities. The API checks authorization again when reading or changing records.",
       "decisions": [
@@ -248,7 +261,8 @@
         "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
       ],
       "rights": [],
-      "evidence": "The technical notes follow an attendance change from the organizer’s screen to the server."
+      "evidence": "The technical notes follow an attendance change from the organizer’s screen to the server.",
+      "captureVersion": "2.1"
     },
     {
       "id": "naerim",
@@ -267,30 +281,25 @@
       "screens": [
         {
           "file": "naerim-preparation.png",
-          "title": "Prepare another cup",
-          "alt": "Naerim preparation with sample beans, recipe, grinder setting, dose, water, and temperature",
-          "body": "Reuse earlier settings and change the variables that matter for this cup. Optional measurements stay separate from zero values.",
-          "date": "2026-09-07"
+          "title": "Prepare the next cup",
+          "alt": "Preparation screen showing the selected beans and recipe and a shortcut to reuse a cup",
+          "body": "Start from last time’s settings and change the condition you want to compare.",
+          "date": "2026-12-07"
         },
         {
           "file": "naerim-brewing.png",
-          "title": "Follow the brewing plan",
-          "alt": "Naerim active brew timer, current pour target, and planned water graph",
-          "body": "Keep elapsed time, the current pour target, and the planned water sequence together during brewing.",
-          "date": "2026-09-05"
+          "title": "Follow the first pour",
+          "alt": "Active brew timer showing a first-pour target of 40 g",
+          "body": "Check the water target and the time until the next pour together.",
+          "date": "2026-12-07"
         },
         {
           "file": "naerim-history.png",
-          "title": "Learn from the last cup",
-          "alt": "Naerim searchable brew history with sample conditions, ratings, and equipment",
-          "body": "Search previous brews and inspect the conditions and ratings recorded for each one.",
-          "date": "2026-09-05"
+          "title": "Find a previous brew",
+          "alt": "Searchable brew records grouped by bean with ratings and water quantities",
+          "body": "Open earlier brews made with the same bean to compare the water and rating.",
+          "date": "2026-12-07"
         }
-      ],
-      "flow": [
-        "Edit brewing conditions in SwiftUI",
-        "Save beans, recipes and completed brews with SwiftData",
-        "Sync saved records through a private CloudKit database"
       ],
       "flowNote": "Saved records can be read on devices using the same iCloud account. A recovery file on the brewing device holds the running timer and unsaved notes.",
       "decisions": [
@@ -311,7 +320,8 @@
         "I used Codex to help fix decimal input in brew records. During development, some locales caused a single 50.5 g pour to be saved as two pours of 50 g and 5 g. The fix removed the need to parse display text when saving, and regression tests cover 50.5 as a single value across locales."
       ],
       "rights": [],
-      "evidence": "The public Swift sample tests that rounded pours add up to the target and that a failed edit preserves the draft."
+      "evidence": "The public Swift sample tests that rounded pours add up to the target and that a failed edit preserves the draft.",
+      "captureVersion": "1.1"
     }
   ],
   "engineering": {
@@ -320,19 +330,19 @@
     "intro": "Each choice below follows a requirement from the project.",
     "groups": [
       {
-        "title": "Member screens in UP-Dream",
-        "tech": "React Native",
-        "body": "The first release needed the same features on iOS and Android. A shared codebase let me develop those screens for both."
-      },
-      {
         "title": "UP-Dream admin web and server",
         "tech": "React · TypeScript",
         "body": "I built the roster comparison screen in React. The web and mobile apps edit the same records, so a shared TypeScript API checks whether each change is allowed."
       },
       {
-        "title": "Workshop bookings",
+        "title": "Running the booking flow independently",
         "tech": "Flask · SQLite",
-        "body": "The team used Django for its web app. On my branch, Flask received bookings and SQLite saved them to a file. The booking flow ran without a separate database server."
+        "body": "I owned intake, storage and confirmation email. Flask ran that sequence and SQLite stored the booking without a separate database server."
+      },
+      {
+        "title": "Member screens in UP-Dream",
+        "tech": "React Native",
+        "body": "The first release needed the same features on iOS and Android. A shared codebase let me develop those screens for both."
       },
       {
         "title": "Brew history across devices",
@@ -347,7 +357,7 @@
     "testLink": "Test run"
   },
   "teams": {
-    "kicker": "02 / Team projects",
+    "kicker": "01 / Team projects",
     "title": "My contributions on a team",
     "items": [
       {
@@ -355,9 +365,11 @@
         "name": "2024 Gyeongju Regional Problem-Solving Hackathon",
         "role": "Team of three · workshop reservations · second overall",
         "body": "We wanted visitors to explore less familiar sites, so we planned a walk where they could collect photos and turn them into a lamp at a workshop. I built the booking flow and confirmation emails.",
-        "decision": "An email address alone cannot identify which of two bookings a customer is asking about. I stored a reference number with each reservation and included it in the confirmation.",
-        "link": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py",
-        "label": "Reservation code on my branch"
+        "decision": "The team’s Django form submitted the date and time in a single field. My Flask API expected JSON with separate date, time and group size fields. The form could not be sent to the API as it stood. At the hackathon I demonstrated my Flask implementation end to end, from taking a booking and saving it in SQLite to sending its confirmation email.",
+        "link": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py#L159-L207",
+        "label": "My Flask implementation",
+        "contextLink": "https://github.com/Dongguk-Developer/2024hackathon_null/blob/60a00eb0a868fe50f91ad55ea7c6fab49755558b/null/templates/null/reser.html#L54-L76",
+        "contextLabel": "The team’s Django form"
       },
       {
         "id": "stack-snapshot",
@@ -409,15 +421,8 @@
       }
     ]
   },
-  "contact": {
-    "kicker": "05 / Contact",
-    "title": "Let’s talk about\nwhat comes next.",
-    "body": "I’m interested in software development opportunities in Japan and conversations about useful, thoughtfully built products.",
-    "emailLabel": "Email me",
-    "githubLabel": "GitHub profile"
-  },
   "footer": {
-    "note": "Designed and developed by Yi Suheon.",
+    "note": "Software engineering portfolio",
     "updated": "Updated December 2026",
     "source": "Portfolio source",
     "top": "Back to top"
@@ -462,5 +467,132 @@
     "copyFallback": "Automatic copying is unavailable. Please copy the selected text manually.",
     "manualCopy": "You can also select and copy the text directly from either field.",
     "notice": "This demo uses shared sample data. Other visitors may change it, and changes may remain. Please do not enter personal information or private prayer requests."
+  },
+  "diagrams": {
+    "updream": {
+      "title": "How UP-Dream fits together",
+      "stages": [
+        [
+          [
+            "Member app",
+            "Room bookings"
+          ],
+          [
+            "Admin web",
+            "Member approvals"
+          ],
+          [
+            "Admin app",
+            "Attendance"
+          ]
+        ],
+        [
+          [
+            "Shared API",
+            "Checks permissions on the server"
+          ]
+        ],
+        [
+          [
+            "PostgreSQL",
+            "Roster, attendance and bookings"
+          ],
+          [
+            "Private S3",
+            "Licensed Bible text"
+          ]
+        ]
+      ]
+    },
+    "gyeongju": {
+      "title": "The booking flow I demonstrated in Flask",
+      "stages": [
+        [
+          [
+            "Booking form",
+            "Date and group size"
+          ]
+        ],
+        [
+          [
+            "Save to SQLite",
+            "Assign a booking number"
+          ]
+        ],
+        [
+          [
+            "Confirmation email",
+            "Include the same number"
+          ]
+        ]
+      ]
+    },
+    "stack-snapshot": {
+      "title": "How visitors get their photos",
+      "stages": [
+        [
+          [
+            "Photo strip ready",
+            "At the booth"
+          ]
+        ],
+        [
+          [
+            "Generate QR code",
+            "Link to the photo"
+          ]
+        ],
+        [
+          [
+            "Save on phone",
+            "Scan the code"
+          ]
+        ]
+      ]
+    },
+    "naerim": {
+      "title": "Brew records and timer recovery",
+      "stages": [
+        [
+          [
+            "Brew",
+            "Record settings and time"
+          ]
+        ],
+        [
+          [
+            "Saved cup",
+            "SwiftData → private iCloud"
+          ],
+          [
+            "Running timer",
+            "Restore on this device"
+          ]
+        ]
+      ]
+    },
+    "updream-admin": {
+      "title": "Updating attendance",
+      "stages": [
+        [
+          [
+            "Admin app",
+            "Enter attendance"
+          ]
+        ],
+        [
+          [
+            "Shared API",
+            "Check permissions"
+          ]
+        ],
+        [
+          [
+            "PostgreSQL",
+            "Save attendance and change history"
+          ]
+        ]
+      ]
+    }
   }
 }

@@ -1,0 +1,327 @@
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap");
+
+/* ==========================================================================
+   portfolio-design.css: load AFTER /assets/styles.css
+   White page, sumi ink, one deep-green field. Mincho headlines (ja only).
+   Optional diagram hooks for .portfolio-system are in section 4.
+   ========================================================================== */
+
+/* 1. Tokens: the old variable names are re-pointed so case pages follow too */
+:root {
+  --paper: #ffffff;
+  --white: #ffffff;
+  --mist: #eef3f0;
+  --ink: #14201a;
+  --muted: #4d5b54;
+  --line: #d0d9d4;
+  --green: #123a2c;
+  --on-green: #f3f7f4;
+  --on-green-muted: #b9cdc3;
+  --amber: #f2a71b;
+  --blue: var(--green);        /* old accent */
+  --blue-soft: var(--mist);
+  --radius: 0px;
+  --gutter: max(40px, calc((100vw - 1168px) / 2)); /* page edge to content edge */
+  --display: "Bricolage Grotesque", "Noto Sans KR", sans-serif;
+  --display-weight: 700;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root:lang(ja) {
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+@media (max-width: 760px) { :root { --gutter: 23px; } }
+@media (max-width: 420px) { :root { --gutter: 19px; } }
+
+html { scroll-padding-top: 88px; }
+body { overflow-x: clip; }
+html[lang="ja"] body { line-break: strict; }
+::selection { background: var(--green); color: var(--on-green); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+h1, h2, .project-card h3, .team-card h3, .case-tagline, .facts-strip strong, .footer-brand {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+}
+h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { letter-spacing: 0; font-feature-settings: "palt"; word-break: auto-phrase; }
+.eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.item-number { color: var(--muted); font-size: 12px; }
+
+/* 2. Header */
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); backdrop-filter: none; }
+.header-inner { padding-top: 16px; padding-bottom: 16px; }
+.brand { font-size: 16px; letter-spacing: 0.02em; }
+.brand-mark { background: var(--green); color: var(--on-green); border-radius: 0; }
+.main-nav a { padding: 10px 0; color: var(--ink); }
+.main-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+}
+.language-nav a { border-radius: 0; }
+
+/* 3. Hero */
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  gap: 56px;
+  align-items: stretch;
+  min-height: clamp(600px, calc(100svh - 76px), 800px);
+  padding: 0;
+}
+.hero-copy { min-width: 0; padding: 56px 0; }
+.hero h1 { font-size: clamp(22px, 7.2vw, 60px); line-height: 1.4; margin: 20px 0 24px; max-width: none; }
+.hero-body { font-size: 16px; line-height: 1.95; max-width: 34em; color: var(--ink); }
+
+.button-row { gap: 12px; margin-top: 32px; }
+.button { min-height: 48px; border-radius: 0; font-size: 14px; }
+.button-primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.button-outline, .button-quiet { border: 1px solid var(--ink); background: transparent; color: var(--ink); }
+.case-hero .button-row .button-primary + .button-primary { background: var(--ink); border-color: var(--ink); }
+
+/* Desktop: the Japanese headline is set vertically, intro and links at its foot */
+@media (min-width: 1051px) {
+  .hero:lang(ja) .hero-copy {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 48px;
+  }
+  .hero:lang(ja) .hero-copy > * { grid-column: 2; }
+  .hero:lang(ja) .hero-copy > .eyebrow { grid-row: 1; }
+  .hero:lang(ja) .hero-copy > .hero-body { grid-row: 3; }
+  .hero:lang(ja) .hero-copy > .button-row { grid-row: 4; }
+  .hero:lang(ja) .hero-copy > h1 {
+    grid-column: 1; grid-row: 1 / -1;
+    writing-mode: vertical-rl;
+    font-size: clamp(38px, 6.6svh, 54px);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    font-feature-settings: "vpal";
+    margin: 0;
+    height: max-content;
+    max-height: 660px;
+  }
+  .hero:not(:lang(ja)) .hero-copy { align-self: center; }
+  .hero:not(:lang(ja)) h1 { font-size: clamp(44px, 4.4vw, 60px); line-height: 1.1; }
+}
+
+/* 4. Hero right: service diagram on the green field, bleeding to the edge.
+   Codex: draw with currentColor. Optional hooks:
+   data-node          a client box (HTML element, or an SVG <rect>)
+   data-node="api"    the shared API: amber, the only accent on the page
+   data-link          an SVG <path>/<line> client-to-API; add pathLength="1" */
+.hero-visual.portfolio-system {
+  position: relative;
+  width: auto; max-width: none; height: auto;
+  margin: 0 calc(var(--gutter) * -1) 0 0;
+  padding: 56px max(48px, var(--gutter)) 56px 48px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.portfolio-system > * { width: 100%; max-width: 520px; min-width: 0; margin: 0; }
+.portfolio-system svg { display: block; width: 100%; height: auto; overflow: visible; }
+.portfolio-system svg text { fill: currentColor; font-family: "Noto Sans JP", sans-serif; }
+.portfolio-system p, .portfolio-system figcaption { color: var(--on-green-muted); font-size: 13px; line-height: 1.7; }
+.portfolio-system figcaption { margin-top: 24px; }
+.portfolio-system a:focus-visible { outline-color: var(--amber); }
+.portfolio-system :where(div, li)[data-node] { border: 1px solid currentColor; padding: 16px; }
+.portfolio-system :where(div, li)[data-node="api"] { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.portfolio-system svg [data-node] { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.portfolio-system svg [data-node="api"] { fill: var(--amber); stroke: var(--amber); }
+.portfolio-system svg [data-node="api"] ~ text { fill: var(--ink); }
+.portfolio-system svg [data-link] { fill: none; stroke: currentColor; stroke-width: 1.5; }
+/* Old floating phones never show, even if the markup lingers */
+.visual-orbit, .hero-shot, .visual-caption, .visual-end { display: none; }
+
+/* 5. Facts */
+.facts-strip { border-top: 0; border-bottom: 1px solid var(--line); padding: 36px 0; }
+.facts-strip > div { border-left: 0; padding-left: 0; gap: 20px; }
+.facts-strip strong { font-size: 40px; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.facts-strip span { font-size: 13px; max-width: 17em; }
+
+/* 6. Sections */
+.section { padding: 112px 0; }
+.section-heading { margin-bottom: 56px; }
+.section-heading h2 { font-size: clamp(34px, 3.6vw, 48px); line-height: 1.4; margin-top: 12px; }
+.section-intro { max-width: 42em; color: var(--muted); }
+.small-note { font-size: 13px; }
+.text-link { display: inline-block; font-size: 14px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; }
+.chips { gap: 4px 14px; }
+.chips li, .project-meta .chips li { font-family: inherit; font-size: 13px; padding: 0; border: 0; border-radius: 0; color: var(--muted); }
+
+/* 7. Projects: two large cards, whole screenshots */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
+.project-image,
+.updream-admin .project-image,
+.naerim .project-image {
+  height: auto;
+  padding: 48px 24px;
+  background: var(--mist);
+  border: 0;
+  border-radius: 0;
+}
+.project-image img {
+  width: min(100%, 310px);
+  height: auto;
+  aspect-ratio: 1206 / 2622;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px -12px rgb(18 58 44 / 0.28);
+}
+.project-number { display: none; }
+.image-link-icon { border-radius: 0; border-color: var(--ink); width: 40px; height: 40px; right: 0; bottom: 0; border-width: 0; background: var(--paper); }
+.project-card-body { padding: 28px 0 0; }
+.project-card h3 { font-size: 32px; line-height: 1.35; min-height: 0; margin: 6px 0 10px; }
+.project-tagline { font-size: 16px; min-height: 0; color: var(--ink); }
+.project-card .chips { min-height: 0; margin-top: 16px; }
+.card-links { flex-direction: row; justify-content: flex-start; align-items: center; gap: 4px 24px; margin-top: 20px; padding-top: 12px; }
+.card-links .text-link { line-height: 44px; font-size: 14px; }
+.demo-card-link { flex-basis: auto; }
+
+/* 8. Engineering, code, teams, about */
+.engineering-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.engineering-grid article { border-top: 1px solid var(--ink); padding: 24px 0 48px; }
+.engineering-grid h3 { font-size: 22px; min-height: 0; margin-top: 8px; line-height: 1.5; }
+.engineering-grid .tech-line { font-family: inherit; font-size: 14px; font-weight: 500; min-height: 0; margin: 8px 0 12px; }
+.engineering-grid p { font-size: 15px; max-width: 36em; }
+.code-feature { background: var(--ink); margin-top: 16px; }
+.code-feature .eyebrow, .code-feature p, .code-file, .code-footnote { color: var(--on-green-muted); }
+.code-links a { color: var(--on-green); font-size: 14px; text-decoration-color: currentColor; }
+.code-links a:hover { color: var(--amber); }
+.code-visual { background: #0d1712; border-color: #33443b; border-radius: 0; }
+.code-file { border-color: #33443b; font-size: 12px; }
+.code-footnote { border-color: #33443b; font-size: 12px; }
+.code-visual pre { color: var(--on-green); font-size: 13px; }
+.code-keyword { color: var(--amber); }
+.teams-grid { gap: 32px; }
+.team-card { border-top: 1px solid var(--ink); padding-top: 24px; }
+.team-card h3 { font-size: 28px; line-height: 1.4; margin: 8px 0 6px; }
+.team-role { color: var(--muted); font-size: 14px; }
+.about-section h2, .contact-grid h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.5; }
+.timeline dd, .learning .text-link { font-size: 14px; }
+
+/* 9. Case pages */
+.case-hero { padding-top: 40px; }
+.back-link { font-size: 14px; padding: 10px 0; margin-bottom: 40px; }
+.case-hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1.2; margin: 8px 0 16px; }
+.case-tagline { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.6; letter-spacing: 0; }
+.case-hero .project-meta { border-top-color: var(--ink); }
+.screenshot-stage, .updream-admin .screenshot-stage, .naerim .screenshot-stage { background: var(--mist); border: 0; }
+.screenshot-grid small, .provenance, .project-meta dt { font-size: 12px; }
+.rights-section { background: var(--mist); }
+.rights-number { color: var(--muted); }
+.architecture-flow li, .surfaces-grid article, .next-grid a { border-radius: 0; }
+.demo-field input { border-radius: 0; }
+
+/* 10. Footer: closes on the same green as the hero */
+.site-footer {
+  position: relative; isolation: isolate;
+  border-top: 0;
+  padding-top: 56px; padding-bottom: 56px;
+  color: var(--on-green);
+}
+.site-footer::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0;
+  left: 50%; width: 100vw; margin-left: -50vw; background: var(--green);
+}
+.footer-brand span { color: var(--amber); }
+.site-footer p, .footer-links > span { color: var(--on-green-muted); font-size: 13px; }
+.footer-links, .footer-links .text-link { font-size: 13px; }
+.footer-links a { padding: 10px 0; color: var(--on-green); }
+.site-footer a:focus-visible { outline-color: var(--amber); }
+
+/* 11. Tablet: hero stacks, headline horizontal */
+@media (max-width: 1050px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .hero-visual.portfolio-system { margin-left: calc(var(--gutter) * -1); padding: 64px var(--gutter); }
+  .section { padding: 88px 0; }
+}
+
+/* 12. Mobile (390px) */
+@media (max-width: 760px) {
+  .header-inner { padding-top: 10px; padding-bottom: 10px; }
+  .language-nav a { padding: 8px; }
+  .js .menu-toggle { width: 44px; height: 44px; align-items: center; margin-right: -11px; }
+  .main-nav a { padding: 12px 0; }
+  .hero-copy { padding: 40px 0 48px; }
+  .hero h1 { margin: 14px 0 18px; line-height: 1.5; }
+  .hero-body { font-size: 15px; line-height: 1.9; }
+  .button-row { margin-top: 28px; }
+  .hero .button-row { flex-direction: column; }
+  .hero-visual.portfolio-system { padding-top: 48px; padding-bottom: 48px; }
+  .facts-strip { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
+  .facts-strip > div { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 12px; padding: 14px 0; }
+  .facts-strip strong { font-size: 32px; }
+  .facts-strip span { max-width: none; }
+  .section { padding: 72px 0; }
+  .section-heading { margin-bottom: 36px; }
+  .section-heading h2 { font-size: clamp(25px, 7vw, 34px); }
+  .section-intro { font-size: 15px; }
+  .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .project-card { display: block; }
+  .project-image, .updream-admin .project-image, .naerim .project-image {
+    margin: 0 calc(var(--gutter) * -1); padding: 40px 24px;
+  }
+  .project-image img { width: min(100%, 290px); border-radius: 26px; }
+  .project-card-body { padding: 24px 0 0; }
+  .project-card h3 { font-size: 28px; }
+  .project-tagline { font-size: 15px; }
+  .project-card .chips { gap: 4px 14px; }
+  .engineering-grid { grid-template-columns: minmax(0, 1fr); }
+  .engineering-grid article { padding: 20px 0 36px; }
+  .engineering-grid h3 { font-size: 20px; }
+  .code-feature { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 40px var(--gutter); }
+  .team-card > p:not(.team-role) { font-size: 15px; }
+  .about-section h2, .contact-grid h2 { font-size: clamp(25px, 7vw, 34px); }
+  .contact-grid p { font-size: 15px; }
+  .site-footer { padding-top: 44px; padding-bottom: 44px; }
+  .footer-links { gap: 4px 20px; }
+}
+
+/* 13. Hover: pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .main-nav a:hover { color: var(--ink); }
+  .main-nav a:hover::after { transform: scaleX(1); }
+  .language-nav a:not([aria-current]):hover { background: var(--mist); }
+  .button-primary:hover { background: #1c5140; transform: none; }
+  .button-outline:hover, .button-quiet:hover { background: var(--mist); border-color: var(--ink); }
+  .text-link:hover { text-decoration-color: currentColor; text-underline-offset: 6px; }
+  .project-image:hover img { transform: translateY(-4px); }
+  .footer-links a:hover, .site-footer .text-link:hover { color: var(--amber); }
+  .next-grid a:hover { background: var(--mist); }
+}
+@media (hover: none) {
+  .button-primary:hover, .project-image:hover img { transform: none; }
+}
+.button:active { transform: scale(0.97); }
+
+/* 14. Motion: one moment. The field opens, then three lines reach the API */
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out); }
+  .main-nav a::after { transition: transform 200ms var(--ease-out); }
+  .text-link { transition: text-decoration-color 160ms ease, color 160ms ease; }
+  .project-image img { transition: transform 240ms var(--ease-out); }
+
+  .hero-visual.portfolio-system { animation: field-open 700ms var(--ease-out) backwards; }
+  .portfolio-system svg [data-link][pathLength] { stroke-dasharray: 1; animation: link-draw 600ms var(--ease-out) 420ms backwards; }
+  .portfolio-system svg [data-link][pathLength]:nth-of-type(2) { animation-delay: 480ms; }
+  .portfolio-system svg [data-link][pathLength]:nth-of-type(3) { animation-delay: 560ms; }
+}
+@keyframes field-open { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes link-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button:active, .project-image:hover img, .screenshot-stage:hover img { transform: none; }
+}
+
+/* 15. Print: interviewers do print portfolios */
+@media print {
+  .site-header { position: static; }
+  .hero-visual.portfolio-system, .site-footer, .site-footer::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

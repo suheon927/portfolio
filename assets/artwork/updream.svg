@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="plate-art" viewBox="0 0 480 200" role="img" aria-labelledby="ud-title ud-description">
+<title id="ud-title">UP-Dream · Group attendance</title>
+<desc id="ud-description">When an organizer marks attendance, the server checks their permission and updates the corresponding roster entry.</desc>
+<g class="t-w">
+<path d="M27 16H252C285 16 285 16 318 16H466M36 27H252C285 27 285 31 318 31H466M27 38H252C285 38 285 46 318 46H466M36 49H252C285 49 285 61 318 61H466M27 60H252C285 60 285 76 318 76H466M36 71H252C285 71 285 91 318 91H466M27 82H252C285 82 285 106 318 106H466"/>
+</g>
+<g class="t-a">
+<path d="M92 156C137 156 130 126 170 126H334Q346 126 346 114V5M92 156C137 156 130 136 170 136H343Q365 136 365 114V5M92 156C137 156 130 146 170 146H352Q384 146 384 114V5M92 156C137 156 130 156 170 156H361Q403 156 403 114V5M92 156C137 156 130 166 170 166H230M92 156C137 156 130 176 170 176H360Q422 176 422 114V5M92 156C137 156 130 186 170 186H369Q441 186 441 114V5"/>
+</g>
+<path class="t-gap" d="M346 9V23M384 9V23M403 9V23M441 9V23M365 24V38M403 24V38M422 24V38M346 39V53M365 39V53M403 39V53M441 39V53M365 54V68M384 54V68M422 54V68M441 54V68M346 69V83M384 69V83M422 69V83M346 84V98M365 84V98M403 84V98M422 84V98M441 84V98M365 99V113M384 99V113M403 99V113M441 99V113M357 16H373M414 16H430M338 31H354M376 31H392M433 31H449M376 46H392M414 46H430M338 61H354M395 61H411M357 76H373M395 76H411M433 76H449M376 91H392M338 106H354M414 106H430"/>
+<path class="t-a" d="M346 9V23M384 9V23M403 9V23M441 9V23M365 24V38M403 24V38M422 24V38M346 39V53M365 39V53M403 39V53M441 39V53M365 54V68M384 54V68M422 54V68M441 54V68M346 69V83M384 69V83M422 69V83M346 84V98M365 84V98M403 84V98M422 84V98M441 84V98M365 99V113M384 99V113M403 99V113M441 99V113"/>
+<path class="t-w" d="M357 16H373M414 16H430M338 31H354M376 31H392M433 31H449M376 46H392M414 46H430M338 61H354M395 61H411M357 76H373M395 76H411M433 76H449M376 91H392M338 106H354M414 106H430"/>
+<path class="t-gate" d="M226 4H254M226 196H254M240 4V196"/>
+<g class="t-eye">
+<ellipse cx="240" cy="16" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="27" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="38" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="49" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="60" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="71" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="82" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="126" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="136" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="146" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="156" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="176" rx="3.4" ry="4"/>
+<ellipse cx="240" cy="186" rx="3.4" ry="4"/>
+</g>
+<path class="t-w" d="M232 16H248M232 27H248M232 38H248M232 49H248M232 60H248M232 71H248M232 82H248"/>
+<path class="t-a" d="M232 126H248M232 136H248M232 146H248M232 156H248M232 176H248M232 186H248"/>
+<circle class="t-stop" cx="230" cy="166" r="3.4"/>
+<g class="t-head">
+<circle cx="22" cy="16" r="3.6"/>
+<circle cx="31" cy="27" r="3.6"/>
+<circle cx="22" cy="38" r="3.6"/>
+<circle cx="31" cy="49" r="3.6"/>
+<circle cx="22" cy="60" r="3.6"/>
+<circle cx="31" cy="71" r="3.6"/>
+<circle cx="22" cy="82" r="3.6"/>
+</g>
+<g>
+<circle class="s-off" cx="22" cy="130" r="3.1"/>
+<circle class="s-on" cx="35" cy="130" r="3.1"/>
+<circle class="s-off" cx="48" cy="130" r="3.1"/>
+<circle class="s-on" cx="61" cy="130" r="3.1"/>
+<circle class="s-on" cx="74" cy="130" r="3.1"/>
+<circle class="s-off" cx="22" cy="143" r="3.1"/>
+<circle class="s-on" cx="35" cy="143" r="3.1"/>
+<circle class="s-on" cx="48" cy="143" r="3.1"/>
+<circle class="s-on" cx="61" cy="143" r="3.1"/>
+<circle class="s-on" cx="74" cy="143" r="3.1"/>
+<circle class="s-on" cx="22" cy="156" r="3.1"/>
+<circle class="s-on" cx="35" cy="156" r="3.1"/>
+<circle class="s-on" cx="48" cy="156" r="3.1"/>
+<circle class="s-off" cx="61" cy="156" r="3.1"/>
+<circle class="s-on" cx="74" cy="156" r="3.1"/>
+<circle class="s-on" cx="22" cy="169" r="3.1"/>
+<circle class="s-off" cx="35" cy="169" r="3.1"/>
+<circle class="s-on" cx="48" cy="169" r="3.1"/>
+<circle class="s-off" cx="61" cy="169" r="3.1"/>
+<circle class="s-on" cx="74" cy="169" r="3.1"/>
+<circle class="s-on" cx="22" cy="182" r="3.1"/>
+<circle class="s-off" cx="35" cy="182" r="3.1"/>
+<circle class="s-on" cx="48" cy="182" r="3.1"/>
+<circle class="s-on" cx="61" cy="182" r="3.1"/>
+<circle class="s-on" cx="74" cy="182" r="3.1"/>
+</g>
+</svg>

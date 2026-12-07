@@ -23,8 +23,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Open `http://127.0.0.1:8765/ko/`.
 
 - `content/{ko,ja,en}.json`: localized content; keep all three schemas in sync.
+- `scripts/diagrams.mjs` renders the service architecture and project workflows as accessible HTML and inline vectors.
 - `scripts/build.mjs`: generates the root page, three locale home pages, nine project pages, sitemap, and robots file.
-- `assets/styles.css`: responsive styling.
+- `assets/styles.css`, `assets/portfolio-design.css`, `assets/diagrams.css`, and `assets/portfolio-hero-cases.css` style the layout, project workflows, and two case illustrations. The hero artwork lives in `assets/artwork/`.
 - `assets/site.js`: mobile navigation, accessible native-dialog image previews, and public demo credential copying. Core content, language links, navigation, images, and manual credential selection remain usable without JavaScript.
 - `assets/screenshots/`: seven unmodified development/review captures with synthetic demo data. [Capture provenance](https://github.com/suheon927/suheon927/blob/main/assets/screenshots/README.md).
 - `scripts/check.mjs`: validates translations' structure, routes, local links and fragments, gallery coverage, metadata, demo visibility, and domain preservation. `scripts/public-demos.test.mjs` also checks enabled/disabled demo builds and clipboard fallbacks with synthetic test credentials.

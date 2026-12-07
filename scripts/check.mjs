@@ -35,6 +35,8 @@ for(const locale of locales){
       }
       assert.equal(p.play, play.href, `${locale}: ${p.id} Google Play listing`);
     }
+    assert.equal(p.captureVersion, ref.captureVersion);
+    assert.match(p.captureVersion, /^\d+\.\d+(?:\.\d+)?$/);
     p.screens.forEach((s,j)=>{assert.equal(s.file,ref.screens[j].file);assert.equal(s.date,ref.screens[j].date);assert.ok(s.alt.trim());});
   });
 }
@@ -84,8 +86,17 @@ for(const [route,body] of html){
     }
     for(const l of locales) assert.ok(body.includes(`href="/${l}/projects/${projectId}/"`),`${route}: language route not preserved`);
     assert.ok(body.includes(data[locale].work.snapshotNote));
+    const project = data[locale].projects.find(p => p.id === projectId);
+    assert.ok(body.includes(`<small>v${project.captureVersion} ·`), `${route}: missing gallery release version`);
     assert.equal((body.match(/data-lightbox /g)||[]).length,data[locale].projects.find(p=>p.id===projectId).screens.length);
   }else{
+    assert.doesNotMatch(body, /id="contact"|href="[^"]*#contact"/);
+    const hero = body.match(/<section class="hero hero--cases"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+    assert.ok(hero?.includes('href="#gyeongju"'));
+    assert.equal((hero.match(/class="case-plate"/g) || []).length, 2);
+    assert.ok(await stat(resolve(root, 'assets/artwork', 'portfolio-' + locale + '.png')));
+    assert.ok(hero.includes(`href="/${locale}/projects/updream/#surfaces"`));
+    assert.doesNotMatch(hero, /src="[^"]*screenshots/);
     for(const project of data[locale].projects) assert.equal(body.includes(`href="/${locale}/projects/${project.id}/#demo"`),Boolean(publicDemoFor(demos,project.id)),`${route}: incorrect ${project.id} demo link`);
   }
   const schema=body.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1];
