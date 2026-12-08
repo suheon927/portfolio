@@ -14,8 +14,7 @@
     "closeMenu": "Close navigation",
     "skip": "Skip to content",
     "home": "Home",
-    "teams": "Team projects",
-    "ai-development": "AI use"
+    "teams": "Team projects"
   },
   "hero": {
     "kicker": "About me",
@@ -85,7 +84,6 @@
     "closeImage": "Close image",
     "architecture": "How it fits together",
     "decisions": "Technical choices",
-    "ai": "How I used AI during development",
     "rights": "Bible text: permission and delivery",
     "next": "Related pages and other work",
     "capture": "Captured",
@@ -143,15 +141,14 @@
           "date": "2026-12-07"
         }
       ],
-      "decisions": [],
-      "ai": [
+      "decisions": [
         {
-          "title": "Duplicate journal requests",
-          "body": "I proposed loading the gratitude journal at startup to reduce the wait when opening it. Codex implemented reuse of the request already in progress. In a test with a delayed response, opening the journal still made just one request. Manually refreshing it made a second."
+          "title": "Two logins, one attendance history",
+          "body": "I used the roster entry as the person's identity and linked both login methods to it. Existing attendance stays with that entry."
         },
         {
-          "title": "Testing encrypted data",
-          "body": "I used Codex to write tests for the code that encrypts selected personal data on the server. Using synthetic text, I checked that unmodified ciphertext decrypted to the original value and that altering part of it made decryption fail."
+          "title": "Loading the gratitude journal asynchronously",
+          "body": "The app starts loading the journal at startup. If the user opens it before the response arrives, the screen uses the result of the request already in progress. In a test with a delayed response, opening the journal kept the request count at one. A manual refresh brought it to two."
         }
       ],
       "rights": [
@@ -206,23 +203,6 @@
         "siteLabel": "Service website",
         "adminLabel": "Admin app details"
       },
-      "aiCase": {
-        "title": "Two logins, one attendance history",
-        "parts": [
-          {
-            "label": "Situation",
-            "body": "One member had two logins. Their roster entry already contained attendance from before sign-up."
-          },
-          {
-            "label": "What I checked",
-            "body": "The first AI-assisted implementation moved data between login accounts. It found likely duplicates, but the attendance history still did not appear under the intended member."
-          },
-          {
-            "label": "Design change",
-            "body": "I used the roster entry as the person's identity and linked both login methods to it. Existing attendance stays with that entry."
-          }
-        ]
-      },
       "captureVersion": "2.2.1"
     },
     {
@@ -264,12 +244,6 @@
         {
           "title": "An unmarked day stays unmarked",
           "body": "A day when attendance has yet to be taken remains unmarked. Only an explicit absence counts as an absence."
-        }
-      ],
-      "ai": [
-        {
-          "title": "On-site attendance screen",
-          "body": "I specified the steps organizers follow to take attendance and used AI to implement the SwiftUI screens. The roster distinguishes an unmarked entry from a person marked absent."
         }
       ],
       "rights": [],
@@ -333,12 +307,6 @@
         {
           "title": "Validate before replacing the draft",
           "body": "When the target water changes, the editor scales each pour and checks that the rounded amounts add up. A failed edit preserves the original draft."
-        }
-      ],
-      "ai": [
-        {
-          "title": "A 50.5 g pour saved incorrectly",
-          "body": "Under some locale settings, a single 50.5 g pour was saved as two pours of 50 g and 5 g. I used Codex to change the save path to use the numeric input directly instead of parsing the displayed text. Tests checked that one 50.5 g pour stayed one entry in both decimal-point and decimal-comma locales."
         }
       ],
       "rights": [],
